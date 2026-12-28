@@ -37,7 +37,7 @@ const keyPoints = [
   {
     icon: Home,
     title: "Loyers encadrés",
-    description: "Les plafonds varient selon la zone et le niveau de conventionnement choisi : standard, modéré ou très modéré."
+    description: "Les plafonds dépendent du niveau choisi : par zone en intermédiaire, par commune en social et très social."
   }
 ];
 

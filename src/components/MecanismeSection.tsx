@@ -14,7 +14,7 @@ const secondaryCards = [
   {
     icon: ShieldCheck,
     title: "Une stratégie locative modulable",
-    text: "L’investisseur choisit un niveau de loyer (Intermédiaire, Social ou Très social) déterminant le taux d’amortissement applicable. Plus le loyer est abordable, plus l’avantage fiscal est renforcé. Les plafonds de loyers et de ressources sont définis selon la zone du bien.",
+    text: "L’investisseur choisit un niveau de loyer (Intermédiaire, Social ou Très social) déterminant le taux d’amortissement applicable. Plus le loyer est abordable, plus l’avantage fiscal est renforcé. Le loyer intermédiaire dépend de la zone du bien. Les loyers social et très social dépendent de la commune.",
   },
   {
     icon: Landmark,

@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowRight, Check, Info, Calculator } from "lucide-react";
@@ -7,7 +7,7 @@ import { CityAutocomplete } from "./CityAutocomplete";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getZoneByInsee, type ZoneABC } from "@/data/zonesABC";
 import type { PageLocale } from "@/data/pagesLocales";
-import { PLAFONDS_LOYER_M2, type NiveauLoyer } from "@/data/plafondsLoyer";
+import { PLAFONDS_LOYER_M2, plafondsConventionnes, type NiveauLoyer, type PlafondsConventionnes } from "@/data/plafondsLoyer";
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 
@@ -50,16 +50,14 @@ export const economieTotale = (prixAchat: number, niveauLoyer: NiveauLoyer, tmi:
 
 // ─── CALCULS ──────────────────────────────────────────────────────────────────
 
-const calculLoyerMensuel = (surface: number, zone: ZoneABC, niveauLoyer: NiveauLoyer): number => {
+const calculLoyerMensuel = (surface: number, plafondM2: number, niveauLoyer: NiveauLoyer): number => {
   if (!surface || surface <= 0) return 0;
   // Étape 1 : coefficient arrondi à 2 décimales (méthode BOFiP)
   const coefficient = Math.round(Math.min(0.7 + 19 / surface, 1.2) * 100) / 100;
-  const plafondM2 = PLAFONDS_LOYER_M2[zone][niveauLoyer];
-  // Étape 2 : (plafond × coefficient) arrondi à 2 décimales AVANT multiplication par la surface
-  // ex: 11.68 × 1.12 = 13.0816 → 13.08
-  const plafondAjuste = Math.round(plafondM2 * coefficient * 100) / 100;
+  // Étape 2 : BOFiP, loyer au m² arrondi au centime en intermédiaire (Pinel), pas en social ni très social (Loc'Avantages)
+  const plafondAjuste =
+    niveauLoyer === "intermediaire" ? Math.round(plafondM2 * coefficient * 100) / 100 : plafondM2 * coefficient;
   // Étape 3 : loyer mensuel avec centimes, sans arrondi ici
-  // ex: 13.08 × 45 = 588.60
   return plafondAjuste * surface;
 };
 
@@ -82,8 +80,8 @@ interface Resultats {
   economieSur9ans: number;
 }
 
-export const calculer = (prixAchat: number, surface: number, zone: ZoneABC, niveauLoyer: NiveauLoyer, tmi: TMI): Resultats => {
-  const loyerMensuelBrut = calculLoyerMensuel(surface, zone, niveauLoyer);
+export const calculer = (prixAchat: number, surface: number, plafondM2: number, niveauLoyer: NiveauLoyer, tmi: TMI): Resultats => {
+  const loyerMensuelBrut = calculLoyerMensuel(surface, plafondM2, niveauLoyer);
   // Arrondi sur l'annuel : 588.60 × 12 = 7063.20 → Math.round → 7063 ✅
   const loyerAnnuel = Math.round(loyerMensuelBrut * 12);
   const loyerMensuel = Math.round(loyerMensuelBrut); // pour affichage uniquement
@@ -157,9 +155,24 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
 
   const zone: ZoneABC = codeInsee ? getZoneByInsee(codeInsee) : "C";
 
+  // Social et très social : plafonds de la commune, chargés à la demande. null = commune sans plafond ou fichier illisible
+  const [conventionnes, setConventionnes] = useState<{ insee: string; plafonds: PlafondsConventionnes | null }>();
+  const social = niveauLoyer !== "intermediaire";
+  useEffect(() => {
+    if (!social || !codeInsee) return;
+    let actif = true;
+    const ranger = (plafonds: PlafondsConventionnes | null) => actif && setConventionnes({ insee: codeInsee, plafonds });
+    plafondsConventionnes(codeInsee).then(ranger, () => ranger(null));
+    return () => {
+      actif = false;
+    };
+  }, [social, codeInsee]);
+  const plafondsCommune = conventionnes?.insee === codeInsee ? conventionnes?.plafonds : undefined;
+  const plafondM2 = niveauLoyer === "intermediaire" ? PLAFONDS_LOYER_M2[zone] : plafondsCommune?.[niveauLoyer];
+
   const r = useMemo<Resultats>(
-    () => calculer(parseFloat(prixAchat) || 0, parseFloat(surface) || 0, zone, niveauLoyer, tmi),
-    [prixAchat, surface, zone, niveauLoyer, tmi],
+    () => calculer(parseFloat(prixAchat) || 0, parseFloat(surface) || 0, plafondM2 ?? 0, niveauLoyer, tmi),
+    [prixAchat, surface, plafondM2, niveauLoyer, tmi],
   );
 
 
@@ -174,7 +187,7 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
   const [villeError, setVilleError] = useState(false);
   const montantsValides = parseFloat(prixAchat) > 0 && parseFloat(surface) > 0;
   // Sans commune choisie dans la liste, la zone est inconnue : ne pas afficher de résultat
-  const afficherResultats = showResults && !!codeInsee && montantsValides;
+  const afficherResultats = showResults && !!codeInsee && montantsValides && plafondM2 !== undefined;
 
   const handleSimuler = () => {
     if (!codeInsee) {
@@ -430,6 +443,11 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
                     Indiquez un prix et une surface supérieurs à zéro.
                   </p>
                 )}
+                {social && codeInsee && plafondsCommune === null && (
+                  <p role="alert" className="text-xs text-red-600">
+                    Le plafond de loyer social de cette commune n'est pas disponible ici. Votre conseiller vous le communique.
+                  </p>
+                )}
                 {!afficherResultats && (
                   <button
                     onClick={handleSimuler}
@@ -454,7 +472,7 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
                               {fmt(r.loyerAnnuel)} €<span className="font-normal text-blue-500">/an</span>
                             </p>
                           </div>
-                          <p className="text-blue-500">Loyer maximum autorisé en zone {zone}</p>
+                          <p className="text-blue-500">Loyer maximum autorisé {social ? `pour la commune : ${ville}` : `en zone ${zone}`}</p>
                         </div>
                         <div className="bg-blue-50 rounded-lg px-3 py-2 border border-blue-100">
                           <div className="flex items-center justify-between sm:gap-x-1">

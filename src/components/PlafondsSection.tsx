@@ -3,7 +3,7 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/comp
 import { PLAFONDS_LOYER_M2 } from "@/data/plafondsLoyer";
 import type { ZoneABC } from "@/data/zonesABC";
 
-const ZONES = (Object.keys(PLAFONDS_LOYER_M2) as ZoneABC[]).map((zone) => ({ label: zone, ...PLAFONDS_LOYER_M2[zone] }));
+const ZONES = (Object.keys(PLAFONDS_LOYER_M2) as ZoneABC[]).map((zone) => ({ label: zone, intermediaire: PLAFONDS_LOYER_M2[zone] }));
 
 const euros = (n: number) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €`;
 
@@ -26,7 +26,7 @@ export const PlafondsSection = () => {
           {/* Plafonds de loyers */}
           <div className="mb-12 lg:mb-0">
             <h3 className="text-base font-semibold mb-4 text-primary-dark">
-              Plafonds de loyers 2026 par zone (€/m²)
+              Loyer intermédiaire maximum en 2026, par zone (€/m²)
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -47,8 +47,6 @@ export const PlafondsSection = () => {
                   <tr className="border-b border-border">
                     <th className="text-left py-2.5 pr-4 font-semibold text-foreground/70">Zone</th>
                     <th className="text-right py-2.5 px-2 font-semibold text-foreground/70">Intermédiaire</th>
-                    <th className="text-right py-2.5 px-2 font-semibold text-foreground/70">Social</th>
-                    <th className="text-right py-2.5 pl-2 font-semibold text-foreground/70">Très social</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -56,13 +54,15 @@ export const PlafondsSection = () => {
                     <tr key={zone.label} className="border-b border-border/50">
                       <td className="py-2.5 pr-4 font-medium text-foreground">{zone.label}</td>
                       <td className="py-2.5 px-2 text-right font-semibold text-primary">{euros(zone.intermediaire)}</td>
-                      <td className="py-2.5 px-2 text-right font-semibold text-primary">{euros(zone.social)}</td>
-                      <td className="py-2.5 pl-2 text-right font-semibold text-primary">{euros(zone.tres_social)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="mt-4 text-sm text-foreground leading-relaxed">
+              Les loyers social et très social sont fixés commune par commune, comme pour Loc'Avantages (arrêté du 6 janvier
+              2026). Choisissez votre commune dans le <a href="#simulateur" className="text-primary underline underline-offset-2">simulateur</a> pour les appliquer.
+            </p>
             <div className="mt-3 text-xs text-gray-600 leading-relaxed">
               <p className="font-medium text-gray-800 mb-1.5">Fondement juridique des plafonds de loyers</p>
 
@@ -77,9 +77,9 @@ export const PlafondsSection = () => {
                   général des impôts, fixés à l’article 2 terdecies D de l’annexe III du CGI ;
                 </li>
                 <li>
-                  pour le logement locatif social et très social, aux conventions mentionnées à l’article L.321-8 du
-                  Code de la construction et de l’habitation, auxquelles renvoie l’article 199 tricies du CGI, les
-                  montants étant précisés à l’article 2 terdecies G de l’annexe III du CGI.
+                  pour le logement locatif social et très social, aux plafonds du dispositif Loc'Avantages, calculés selon
+                  l’article 2 terdecies H de l’annexe III du CGI et publiés commune par commune dans l’arrêté du 6 janvier
+                  2026 pour les baux de 2026.
                 </li>
               </ul>
 

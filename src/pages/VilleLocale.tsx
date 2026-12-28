@@ -16,8 +16,9 @@ const NIVEAUX: { id: NiveauLoyer; label: string }[] = [
 
 const VilleLocale = ({ page }: { page: PageLocale }) => {
   const zone = getZoneByInsee(page.insee);
+  const plafond = (niveau: NiveauLoyer) => (niveau === "intermediaire" ? PLAFONDS_LOYER_M2[zone] : page.loyersConventionnes[niveau]);
   const loyer = (surface: number, niveau: NiveauLoyer) =>
-    `${calculer(0, surface, zone, niveau, 30).loyerMensuel.toLocaleString("fr-FR")} €`;
+    `${calculer(0, surface, plafond(niveau), niveau, 30).loyerMensuel.toLocaleString("fr-FR")} €`;
 
   return (
     <div className="min-h-screen">
@@ -56,7 +57,8 @@ const VilleLocale = ({ page }: { page: PageLocale }) => {
               Loyers maximums à {page.ville} en 2026
             </h2>
             <p className="text-center text-muted-foreground text-sm md:text-base mb-8">
-              Zone {zone}, loyer mensuel hors charges. Mêmes plafonds à {page.communes}.
+              Loyer mensuel hors charges. Le plafond intermédiaire, celui de la zone {zone}, est le même à {page.communes}. Les
+              plafonds social et très social sont propres à {page.ville}.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-border bg-card">
               <table className="w-full text-sm">
@@ -73,7 +75,7 @@ const VilleLocale = ({ page }: { page: PageLocale }) => {
                     <tr key={n.id} className="border-t border-border">
                       <th scope="row" className="p-3 sm:p-4 text-left font-semibold text-primary-dark">{n.label}</th>
                       <td className="p-3 sm:p-4">
-                        {PLAFONDS_LOYER_M2[zone][n.id].toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €
+                        {plafond(n.id).toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €
                       </td>
                       <td className="p-3 sm:p-4 font-semibold">{loyer(45, n.id)}</td>
                       <td className="p-3 sm:p-4 font-semibold">{loyer(65, n.id)}</td>

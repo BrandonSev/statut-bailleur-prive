@@ -1,12 +1,27 @@
 import type { ZoneABC } from "./zonesABC";
 
 export type NiveauLoyer = "intermediaire" | "social" | "tres_social";
+export type PlafondsConventionnes = Record<Exclude<NiveauLoyer, "intermediaire">, number>;
 
-/** Plafonds de loyer mensuels 2026, en €/m² hors charges, avant coefficient de surface. À actualiser chaque année. */
-export const PLAFONDS_LOYER_M2: Record<ZoneABC, Record<NiveauLoyer, number>> = {
-  "A bis": { intermediaire: 19.71, social: 13.78, tres_social: 10.74 },
-  A: { intermediaire: 14.64, social: 10.6, tres_social: 8.27 },
-  B1: { intermediaire: 11.8, social: 9.13, tres_social: 7.11 },
-  B2: { intermediaire: 10.26, social: 8.76, tres_social: 6.81 },
-  C: { intermediaire: 10.26, social: 8.13, tres_social: 6.32 },
+/** Loyer intermédiaire mensuel 2026 par zone, en €/m² hors charges, avant coefficient de surface. À actualiser chaque année. */
+export const PLAFONDS_LOYER_M2: Record<ZoneABC, number> = { "A bis": 19.71, A: 14.64, B1: 11.8, B2: 10.26, C: 10.26 };
+
+let table: Promise<Record<string, [number, number]>> | undefined;
+
+/**
+ * Loyers social et très social 2026, fixés commune par commune (arrêté du 6 janvier 2026).
+ * Fichier généré par scripts/plafonds-conventionnes.py du dépôt Polyvalence. Rend null si la commune est absente.
+ */
+export const plafondsConventionnes = async (insee: string): Promise<PlafondsConventionnes | null> => {
+  table ??= fetch("/plafonds-conventionnes-2026.json").then((r) => {
+    if (!r.ok) throw new Error(`Plafonds conventionnés : ${r.status}`);
+    return r.json();
+  });
+  try {
+    const p = (await table)[insee];
+    return p ? { social: p[0], tres_social: p[1] } : null;
+  } catch (e) {
+    table = undefined;
+    throw e;
+  }
 };

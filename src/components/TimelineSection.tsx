@@ -34,7 +34,7 @@ const steps = [
   {
     icon: <Clock className="w-5 h-5" />,
     title: "Doctrine administrative (BOFiP)",
-    text: "Au 28 décembre 2026, l’administration fiscale n’a pas encore publié ses commentaires sur le dispositif.",
+    text: "Au 28 décembre 2026, le BOFiP ne contient pas encore de commentaires sur le dispositif. Le ministère du Logement répond aux questions pratiques sur son site et a confirmé le 8 décembre le cumul avec le LLI, sous réserve des conditions de chaque régime. La TVA à 10 % du LLI est réservée aux personnes morales : un particulier passe par une société, par exemple une SCI à l’impôt sur le revenu, et non par un achat en direct.",
     done: false,
   },
 ];

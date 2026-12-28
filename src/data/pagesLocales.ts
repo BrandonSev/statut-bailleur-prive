@@ -1,7 +1,11 @@
+import type { PlafondsConventionnes } from "./plafondsLoyer";
+
 export interface PageLocale {
   slug: string;
   ville: string;
   insee: string;
+  /** Loyers social et très social 2026 de la commune, en €/m² : arrêté du 6 janvier 2026 */
+  loyersConventionnes: PlafondsConventionnes;
   titre: string;
   description: string;
   accroche: string;
@@ -25,6 +29,7 @@ export const PAGES_LOCALES: PageLocale[] = [
     slug: "chartres",
     ville: "Chartres",
     insee: "28085",
+    loyersConventionnes: { social: 8.29, tres_social: 6.51 },
     titre: "Jeanbrun à Chartres (28000) – Investissement locatif 2026",
     description:
       "Investir à Chartres avec le dispositif Jeanbrun : zone B1, plafonds de loyers 2026, simulateur et étude personnalisée pour l'agglomération chartraine.",
@@ -55,14 +60,14 @@ export const PAGES_LOCALES: PageLocale[] = [
       {
         titre: "Une agglomération entière en zone B1",
         texte:
-          "Les plafonds de loyer sont les mêmes à Chartres et dans les communes voisines. Vous comparez les emplacements sans changer de règle.",
+          "Le plafond du loyer intermédiaire est le même à Chartres et dans les communes voisines. En social et très social, il change d'une commune à l'autre.",
       },
     ],
     communes: "Luisant, Le Coudray, Champhol, Lucé, Mainvilliers, Lèves et Barjouville",
     faqs: [
       {
         q: "Chartres est-elle bien en zone B1 ?",
-        a: "Oui. Chartres est classée en zone B1, comme Luisant, Le Coudray, Champhol, Lucé, Mainvilliers, Lèves et Barjouville. Ce classement fixe les plafonds de loyers. Le dispositif Jeanbrun reste ouvert dans toutes les zones.",
+        a: "Oui. Chartres est classée en zone B1, comme Luisant, Le Coudray, Champhol, Lucé, Mainvilliers, Lèves et Barjouville. Ce classement fixe le plafond du loyer intermédiaire. Le dispositif Jeanbrun reste ouvert dans toutes les zones.",
       },
       {
         q: "Quel type d'appartement acheter à Chartres ?",
@@ -87,6 +92,7 @@ export const PAGES_LOCALES: PageLocale[] = [
     slug: "metz",
     ville: "Metz",
     insee: "57463",
+    loyersConventionnes: { social: 8.21, tres_social: 6.45 },
     titre: "Jeanbrun à Metz (57000) – Statut du bailleur privé 2026",
     description:
       "Investir à Metz avec le dispositif Jeanbrun 2026 : marché étudiant et frontalier, plafonds de loyers en zone B1, simulateur et étude personnalisée.",
@@ -124,7 +130,7 @@ export const PAGES_LOCALES: PageLocale[] = [
     faqs: [
       {
         q: "Dans quelle zone se trouve Metz pour le Jeanbrun ?",
-        a: "Metz est en zone B1, tout comme Montigny-lès-Metz, Woippy et Marly. Les plafonds de loyers sont donc identiques dans ces quatre communes. Ailleurs, choisissez la commune dans le simulateur pour connaître sa zone.",
+        a: "Metz est en zone B1, tout comme Montigny-lès-Metz, Woippy et Marly. Le plafond du loyer intermédiaire est donc identique dans ces quatre communes. Les loyers social et très social sont propres à chaque commune. Ailleurs, choisissez la commune dans le simulateur pour connaître sa zone.",
       },
       {
         q: "Peut-on louer à un étudiant avec le dispositif Jeanbrun ?",

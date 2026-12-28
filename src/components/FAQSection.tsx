@@ -19,7 +19,7 @@ export const faqs = [
   },
   {
     q: "Le statut du bailleur privé est-il réservé aux zones tendues ?",
-    a: "Le dispositif ne repose pas sur un zonage restrictif comparable au Pinel.\nLes plafonds de loyers et de ressources sont adaptés selon la zone du bien, mais l'investissement reste possible sur l'ensemble du territoire sous réserve de respecter les critères d'éligibilité.",
+    a: "Le dispositif ne repose pas sur un zonage restrictif comparable au Pinel.\nLe loyer intermédiaire est plafonné selon la zone du bien, les loyers social et très social selon la commune, mais l'investissement reste possible sur l'ensemble du territoire sous réserve de respecter les critères d'éligibilité.",
   },
   {
     q: "L'avantage fiscal est-il plafonné ?",
