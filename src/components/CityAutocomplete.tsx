@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { MapPin } from "lucide-react";
-import { getZoneByInsee, type ZoneABC } from "@/data/zonesABC";
+import { getZoneByInsee } from "@/data/zonesABC";
 
 type Commune = {
   nom: string;
@@ -12,6 +12,7 @@ type Commune = {
 };
 
 interface CityAutocompleteProps {
+  id?: string;
   value: string;
   onChange: (city: string, codePostal?: string, codeInsee?: string) => void;
   placeholder?: string;
@@ -19,6 +20,7 @@ interface CityAutocompleteProps {
 }
 
 export const CityAutocomplete = ({
+  id,
   value,
   onChange,
   placeholder = "Rechercher une ville…",
@@ -27,11 +29,12 @@ export const CityAutocomplete = ({
   const [query, setQuery] = useState(value);
   const [results, setResults] = useState<Commune[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [saisie, setSaisie] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (query.length < 2) {
+    // Pas de nouvelle recherche quand le texte vient d'un choix dans la liste
+    if (!saisie || query.length < 2) {
       setResults([]);
       setIsOpen(false);
       return;
@@ -39,19 +42,26 @@ export const CityAutocomplete = ({
 
     const controller = new AbortController();
     const timeout = setTimeout(async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(query)}&fields=nom,code,codesPostaux,population,departement&boost=population&limit=7`,
-          { signal: controller.signal },
-        );
-        const data: Commune[] = await res.json();
-        setResults(data);
-        setIsOpen(data.length > 0);
-      } catch {
-        // aborted or error
-      } finally {
-        setLoading(false);
+      // geo.api.gouv.fr reste parfois sans réponse : on abandonne au bout de 2 s et on réessaie
+      for (let essai = 0; essai < 3 && !controller.signal.aborted; essai++) {
+        const tentative = new AbortController();
+        const abandonner = () => tentative.abort();
+        const delai = setTimeout(abandonner, 2000);
+        controller.signal.addEventListener("abort", abandonner);
+        try {
+          const res = await fetch(
+            `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(query)}&fields=nom,code,codesPostaux,population,departement&boost=population&limit=7`,
+            { signal: tentative.signal },
+          );
+          const data: Commune[] = await res.json();
+          setResults(data);
+          setIsOpen(data.length > 0);
+          return;
+        } catch {
+          // tentative suivante
+        } finally {
+          clearTimeout(delai);
+        }
       }
     }, 250);
 
@@ -59,7 +69,7 @@ export const CityAutocomplete = ({
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [query]);
+  }, [query, saisie]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -76,10 +86,14 @@ export const CityAutocomplete = ({
       <div className="relative">
         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
+          id={id}
+          autoComplete="off"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            if (!e.target.value) onChange("", undefined);
+            // Le texte tapé est transmis sans code Insee tant qu'aucune commune n'est choisie dans la liste
+            onChange(e.target.value);
+            setSaisie(true);
           }}
           placeholder={placeholder}
           className={`pl-9 ${className || ""}`}
@@ -94,6 +108,7 @@ export const CityAutocomplete = ({
               className="w-full text-left px-3 py-2.5 text-sm hover:bg-accent/20 transition-colors flex items-center gap-2"
               onClick={() => {
                 const label = `${c.nom} (${c.codesPostaux[0] || c.departement.code})`;
+                setSaisie(false);
                 setQuery(label);
                 onChange(c.nom, c.codesPostaux[0], c.code);
                 setIsOpen(false);

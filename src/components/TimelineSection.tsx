@@ -1,22 +1,22 @@
-import { FileText, Gavel, Check, Clock, Landmark } from "lucide-react";
+import { FileText, Gavel, Check, Clock, Landmark, Scale } from "lucide-react";
 
 const steps = [
   {
     icon: <FileText className="w-5 h-5" />,
     title: "Présentation du dispositif",
-    text: "Le dispositif Jeanbrun a été présenté dans le cadre du projet de réforme du logement et de l'investissement locatif.",
+    text: "Le dispositif Jeanbrun a été présenté par le Gouvernement à l'automne 2025, pour relancer l'investissement locatif.",
     done: true,
   },
   {
     icon: <Gavel className="w-5 h-5" />,
     title: "Examen parlementaire",
-    text: "Le texte a été étudié et débattu dans le cadre du processus législatif.",
+    text: "Le texte a été débattu au Parlement pendant l'hiver 2025-2026, avec le budget 2026.",
     done: true,
   },
   {
     icon: <Check className="w-5 h-5" />,
-    title: "Vote",
-    text: "Le dispositif a fait l'objet d'un vote dans le cadre de l'adoption du texte dans le PLF 2026",
+    title: "Adoption",
+    text: "Le dispositif a été adopté définitivement avec la loi de finances pour 2026, promulguée le 19 février 2026.",
     done: true,
   },
   {
@@ -26,19 +26,25 @@ const steps = [
     done: true,
   },
   {
+    icon: <Scale className="w-5 h-5" />,
+    title: "Réforme 2027",
+    text: "Le Parlement a adopté la loi de finances pour 2027 le 18 décembre 2026. Le Conseil constitutionnel, saisi le 21 décembre, doit se prononcer avant sa promulgation.",
+    done: false,
+  },
+  {
     icon: <Clock className="w-5 h-5" />,
     title: "Doctrine administrative (BOFiP)",
-    text: "Les modalités déclaratives et interprétatives feront l’objet de précisions dans la doctrine administrative publiée par l’administration fiscale ultérieurement.",
+    text: "Au 28 décembre 2026, l’administration fiscale n’a pas encore publié ses commentaires sur le dispositif.",
     done: false,
   },
 ];
 
 export const TimelineSection = () => {
   const lastDoneIndex = steps.reduce((acc, step, i) => (step.done ? i : acc), -1);
-  // La ligne va de 12.5% à 87.5% (left-[12.5%] right-[12.5%])
+  // La ligne va de 8.33% à 91.67% (left-[8.33%] right-[8.33%])
   // On calcule jusqu'où le faisceau doit aller (jusqu'à la dernière étape "done")
-  const lineStart = 12.5;
-  const lineEnd = 87.5;
+  const lineStart = 8.33;
+  const lineEnd = 91.67;
   const lineWidth = lineEnd - lineStart;
   // Position de chaque étape sur la ligne (en % de la ligne totale)
   const stepPositions = steps.map((_, i) => (i / (steps.length - 1)) * lineWidth);
@@ -54,9 +60,9 @@ export const TimelineSection = () => {
           Chronologie du dispositif Jeanbrun
         </h2>
         {/* Desktop horizontal */}
-        <div className="hidden md:grid grid-cols-5 gap-0 relative mb-8">
+        <div className="hidden lg:grid grid-cols-6 gap-0 relative mb-8">
           {/* Connecting line */}
-          <div className="absolute top-5 left-[12.5%] right-[12.5%] h-px bg-border" />
+          <div className="absolute top-5 left-[8.33%] right-[8.33%] h-px bg-border" />
 
           {/* Beam animation */}
           <div
@@ -96,7 +102,7 @@ export const TimelineSection = () => {
           ))}
         </div>
         {/* Mobile vertical */}
-        <div className="md:hidden space-y-0 mb-8 relative">
+        <div className="lg:hidden space-y-0 mb-8 relative">
           {steps.map((step, i) => (
             <div key={i} className="flex items-start gap-3 relative">
               {/* Ligne verticale entre les étapes */}
@@ -124,8 +130,8 @@ export const TimelineSection = () => {
           <p className="text-xs text-muted-foreground text-center leading-relaxed">
             Le dispositif Jeanbrun est entré en vigueur le 21 février 2026, suite à la publication de la loi de finances
             2026 au Journal officiel. <br />
-            Il n'est pas conditionné à la publication de décrets d’application pour être applicable, mais la doctrine
-            administrative (BOFiP) apportera des précisions pratiques.
+            Il n'est pas conditionné à la publication de décrets d’application pour être applicable, mais des
+            précisions pratiques sont encore attendues dans la doctrine administrative (BOFiP).
           </p>
         </div>
       </div>

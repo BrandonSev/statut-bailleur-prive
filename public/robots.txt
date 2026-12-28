@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.polyvalence-immobilier.fr/sitemap.xml
+Sitemap: https://statut-du-bailleur.fr/sitemap.xml

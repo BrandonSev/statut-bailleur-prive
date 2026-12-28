@@ -1,13 +1,11 @@
 import { Wallet, Info } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
+import { PLAFONDS_LOYER_M2 } from "@/data/plafondsLoyer";
+import type { ZoneABC } from "@/data/zonesABC";
 
-const ZONES = [
-  { label: "A bis", intermediaire: "19,51 €", social: "13,64 €", tres_social: "10,63 €" },
-  { label: "A", intermediaire: "14,49 €", social: "10,49 €", tres_social: "8,18 €" },
-  { label: "B1", intermediaire: "11,68 €", social: "9,04 €", tres_social: "7,04 €" },
-  { label: "B2", intermediaire: "10,15 €", social: "8,67 €", tres_social: "6,74 €" },
-  { label: "C", intermediaire: "10,15 €", social: "8,05 €", tres_social: "6,25 €" },
-];
+const ZONES = (Object.keys(PLAFONDS_LOYER_M2) as ZoneABC[]).map((zone) => ({ label: zone, ...PLAFONDS_LOYER_M2[zone] }));
+
+const euros = (n: number) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €`;
 
 const AMORTISSEMENTS = [
   { niveau: "Intermédiaire", montant: "8 000", taux: "3,5 %", texte: "Plafond annuel minimal d'amortissement." },
@@ -28,7 +26,7 @@ export const PlafondsSection = () => {
           {/* Plafonds de loyers */}
           <div className="mb-12 lg:mb-0">
             <h3 className="text-base font-semibold mb-4 text-primary-dark">
-              Plafonds de loyers par zone (€/m²)
+              Plafonds de loyers 2026 par zone (€/m²)
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -57,9 +55,9 @@ export const PlafondsSection = () => {
                   {ZONES.map((zone) => (
                     <tr key={zone.label} className="border-b border-border/50">
                       <td className="py-2.5 pr-4 font-medium text-foreground">{zone.label}</td>
-                      <td className="py-2.5 px-2 text-right font-semibold text-primary">{zone.intermediaire}</td>
-                      <td className="py-2.5 px-2 text-right font-semibold text-primary">{zone.social}</td>
-                      <td className="py-2.5 pl-2 text-right font-semibold text-primary">{zone.tres_social}</td>
+                      <td className="py-2.5 px-2 text-right font-semibold text-primary">{euros(zone.intermediaire)}</td>
+                      <td className="py-2.5 px-2 text-right font-semibold text-primary">{euros(zone.social)}</td>
+                      <td className="py-2.5 pl-2 text-right font-semibold text-primary">{euros(zone.tres_social)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -119,7 +117,9 @@ export const PlafondsSection = () => {
               ))}
             </div>
             <p className="text-xs text-muted-foreground text-center pt-2">
-              Barèmes en vigueur depuis la publication des textes officiels le 20/02/2026
+              Plafonds par an et par foyer fiscal, tous logements Jeanbrun confondus. Les montants majorés supposent qu'au moins la
+              moitié des loyers de ces logements relève du social ou du très social. Taux du neuf. Dans l'ancien rénové&nbsp;: 3&nbsp;%,
+              3,5 % et 4 %.
             </p>
           </div>
         </div>

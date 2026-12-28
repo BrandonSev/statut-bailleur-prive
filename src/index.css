@@ -131,3 +131,8 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Bandeau et menu fixes : garder le titre de la section visible après un clic dans le menu */
+html {
+  scroll-padding-top: calc(var(--banner-height, 32px) + 56px);
+}

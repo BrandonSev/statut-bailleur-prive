@@ -1,18 +1,19 @@
 import { useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowRight, Info, Calculator } from "lucide-react";
+import { ArrowRight, Check, Info, Calculator } from "lucide-react";
 import { ContactModal } from "./ContactModal";
 import { CityAutocomplete } from "./CityAutocomplete";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getZoneByInsee, type ZoneABC } from "@/data/zonesABC";
+import type { PageLocale } from "@/data/pagesLocales";
+import { PLAFONDS_LOYER_M2, type NiveauLoyer } from "@/data/plafondsLoyer";
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 
-type NiveauLoyer = "intermediaire" | "social" | "tres_social";
 type TMI = 0 | 11 | 30 | 41 | 45;
 
-// ─── CONSTANTES OFFICIELLES PLF 2026 ──────────────────────────────────────────
+// ─── CONSTANTES LOI DE FINANCES 2026 (taux du neuf) ──────────────────────────────────────────
 
 const TAUX_AMORTISSEMENT: Record<NiveauLoyer, number> = {
   intermediaire: 0.035,
@@ -26,18 +27,11 @@ const PLAFONDS_AMORTISSEMENT: Record<NiveauLoyer, number> = {
   tres_social: 12_000,
 };
 
-const PLAFONDS_LOYER_M2: Record<ZoneABC, Record<NiveauLoyer, number>> = {
-  "A bis": { intermediaire: 19.51, social: 13.64, tres_social: 10.63 },
-  A: { intermediaire: 14.49, social: 10.49, tres_social: 8.18 },
-  B1: { intermediaire: 11.68, social: 9.04, tres_social: 7.04 },
-  B2: { intermediaire: 10.15, social: 8.67, tres_social: 6.74 },
-  C: { intermediaire: 10.15, social: 8.05, tres_social: 6.25 },
-};
-
-const DECOTE_NIVEAU: Record<NiveauLoyer, number> = {
-  intermediaire: 1.0,
-  social: 0.85,
-  tres_social: 0.7,
+// Années pour amortir la totalité du droit (100 / taux)
+const DUREE_TOTALE: Record<NiveauLoyer, number> = {
+  intermediaire: 28.5,
+  social: 22.2,
+  tres_social: 18.2,
 };
 
 const LABELS_LOYER: Record<NiveauLoyer, string> = {
@@ -47,6 +41,12 @@ const LABELS_LOYER: Record<NiveauLoyer, string> = {
 };
 
 const TAUX_PS = 0.172;
+
+// Économie sur la durée totale : 80 % du prix, dans la limite du plafond annuel cumulé
+export const economieTotale = (prixAchat: number, niveauLoyer: NiveauLoyer, tmi: TMI): number =>
+  Math.round(
+    Math.min(prixAchat * 0.8, PLAFONDS_AMORTISSEMENT[niveauLoyer] * DUREE_TOTALE[niveauLoyer]) * (tmi / 100 + TAUX_PS),
+  );
 
 // ─── CALCULS ──────────────────────────────────────────────────────────────────
 
@@ -82,7 +82,7 @@ interface Resultats {
   economieSur9ans: number;
 }
 
-const calculer = (prixAchat: number, surface: number, zone: ZoneABC, niveauLoyer: NiveauLoyer, tmi: TMI): Resultats => {
+export const calculer = (prixAchat: number, surface: number, zone: ZoneABC, niveauLoyer: NiveauLoyer, tmi: TMI): Resultats => {
   const loyerMensuelBrut = calculLoyerMensuel(surface, zone, niveauLoyer);
   // Arrondi sur l'annuel : 588.60 × 12 = 7063.20 → Math.round → 7063 ✅
   const loyerAnnuel = Math.round(loyerMensuelBrut * 12);
@@ -141,17 +141,19 @@ const calculer = (prixAchat: number, surface: number, zone: ZoneABC, niveauLoyer
 
 const fmt = (n: number) => Math.abs(n).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
 
+const pct = (taux: number) => (taux * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+
 // ─── COMPOSANT ────────────────────────────────────────────────────────────────
 
-export const SimulateurSection = () => {
+export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
   const [niveauLoyer, setNiveauLoyer] = useState<NiveauLoyer>("intermediaire");
   const [prixAchat, setPrixAchat] = useState<string>("200000");
   const [surface, setSurface] = useState<string>("45");
   const [tmi, setTmi] = useState<TMI>(30);
   const [modalOpen, setModalOpen] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const [ville, setVille] = useState("");
-  const [codeInsee, setCodeInsee] = useState<string | undefined>();
+  const [ville, setVille] = useState(local?.ville ?? "");
+  const [codeInsee, setCodeInsee] = useState(local?.insee);
 
   const zone: ZoneABC = codeInsee ? getZoneByInsee(codeInsee) : "C";
 
@@ -160,7 +162,6 @@ export const SimulateurSection = () => {
     [prixAchat, surface, zone, niveauLoyer, tmi],
   );
 
-  const hasDeficit = r.revenuNetAvec < 0;
 
   const ZONE_BADGE: Record<ZoneABC, string> = {
     "A bis": "bg-purple-100 text-purple-700",
@@ -171,9 +172,12 @@ export const SimulateurSection = () => {
   };
 
   const [villeError, setVilleError] = useState(false);
+  const montantsValides = parseFloat(prixAchat) > 0 && parseFloat(surface) > 0;
+  // Sans commune choisie dans la liste, la zone est inconnue : ne pas afficher de résultat
+  const afficherResultats = showResults && !!codeInsee && montantsValides;
 
   const handleSimuler = () => {
-    if (!ville) {
+    if (!codeInsee) {
       setVilleError(true);
       return;
     }
@@ -196,66 +200,93 @@ export const SimulateurSection = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
               </span>
-              PLF2026 : Dispositif en vigueur
+              Loi de finances 2026 : dispositif en vigueur
             </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-              Simulateur du
-              <br />
-              <span className="text-[#D4AF37]">DISPOSITIF JEANBRUN</span>
-            </h1>
-            <p className="text-base sm:text-lg text-white/90">
-              Statut du bailleur privé 2026 : anticipez l’effet Jeanbrun sur votre stratégie patrimoniale.
-            </p>
-            <p className="text-sm text-white/75 leading-relaxed">
-              Le dispositif Jeanbrun permet d’amortir une partie significative de la valeur d’un bien neuf. <br />
-              Son efficacité dépend de votre situation fiscale, de votre horizon de détention et de votre stratégie
-              globale.
-              <br />
-              <br />
-              Simulez son impact avant toute décision.
-            </p>
-            <ul className="space-y-2 text-sm">
-              {[
-                "Réduction de vos revenus fonciers imposables",
-                "Amortissement fiscal jusqu’à 5,5 % par an",
-                "Optimisation selon votre TMI",
-                "Projection patrimoniale personnalisée",
-              ].map((text, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="mt-0.5">•</span>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-white/75 leading-relaxed">
-              Transformez la fiscalité en levier stratégique plutôt qu’en contrainte.
-            </p>
-            <ul className="space-y-2 text-sm">
-              {[
-                "Simulateur clair et rapide",
-                "Données strictement confidentielles",
-                "Analyse personnalisée sous 24h ouvrées",
-                "Sans engagement",
-              ].map((text, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <svg
-                    className="w-4 h-4 flex-shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
+            {local ? (
+              <>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+                  Statut du bailleur privé <span className="text-[#D4AF37]">(Jeanbrun)</span> à {local.ville} et dans son
+                  agglomération
+                </h1>
+                <p className="text-base sm:text-lg text-white/90">{local.accroche}</p>
+                <p className="text-sm text-white/75 leading-relaxed">{local.intro}</p>
+                <ul className="space-y-2 text-sm">
+                  {local.points.map((text) => (
+                    <li key={text} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#formulaire-simulateur"
+                  className="lg:hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-primary-dark font-semibold text-sm"
+                >
+                  Lancer ma simulation <ArrowRight className="w-4 h-4" />
+                </a>
+              </>
+            ) : (
+              <>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+                  Simulateur du
+                  <br />
+                  <span className="text-[#D4AF37]">DISPOSITIF JEANBRUN</span>
+                </h1>
+                <p className="text-base sm:text-lg text-white/90">
+                  Statut du bailleur privé 2026 : anticipez l’effet Jeanbrun sur votre stratégie patrimoniale.
+                </p>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  Le dispositif Jeanbrun permet d’amortir une partie significative de la valeur d’un bien neuf. <br />
+                  Son efficacité dépend de votre situation fiscale, de votre horizon de détention et de votre stratégie
+                  globale.
+                  <br />
+                  <br />
+                  Simulez son impact avant toute décision.
+                </p>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    "Réduction de vos revenus fonciers imposables",
+                    "Amortissement fiscal jusqu’à 5,5 % par an",
+                    "Optimisation selon votre TMI",
+                    "Projection patrimoniale personnalisée",
+                  ].map((text, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-0.5">•</span>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  Transformez la fiscalité en levier stratégique plutôt qu’en contrainte.
+                </p>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    "Simulateur clair et rapide",
+                    "Données strictement confidentielles",
+                    "Analyse personnalisée sous 24 à 48 h",
+                    "Sans engagement",
+                  ].map((text, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <svg
+                        className="w-4 h-4 flex-shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           {/* ── COLONNE DROITE — Formulaire ── */}
           <TooltipProvider delayDuration={200}>
-            <div className="rounded-xl shadow-xl overflow-hidden bg-white max-w-[701px]">
+            <div id="formulaire-simulateur" className="rounded-xl shadow-xl overflow-hidden bg-white max-w-[701px]">
               <div className="p-4 sm:p-5 space-y-3">
                 {/* 1 — Prix + Ville */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -270,17 +301,18 @@ export const SimulateurSection = () => {
                         value={prixAchat}
                         onChange={(e) => setPrixAchat(e.target.value)}
                         placeholder="200 000"
-                        className="h-9 pr-8 text-sm border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                        className="h-9 pr-8 text-base md:text-sm border-gray-200 focus:border-blue-500 focus:ring-blue-500"
                       />
                       <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs">€</span>
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <Label className="text-xs font-medium text-gray-700 font-bold">
+                    <Label htmlFor="ville" className="text-xs font-medium text-gray-700 font-bold">
                       Ville d'investissement souhaitée
                     </Label>
                     <CityAutocomplete
+                      id="ville"
                       value={ville}
                       onChange={(city, _cp, insee) => {
                         setVille(city);
@@ -288,9 +320,9 @@ export const SimulateurSection = () => {
                         setCodeInsee(insee);
                       }}
                       placeholder="Rechercher une ville…"
-                      className={`h-9 text-sm ${villeError ? "border-red-400 ring-1 ring-red-300" : "border-gray-200 focus:border-blue-500 focus:ring-blue-500"}`}
+                      className={`h-9 text-base md:text-sm ${villeError ? "border-red-400 ring-1 ring-red-300" : "border-gray-200 focus:border-blue-500 focus:ring-blue-500"}`}
                     />
-                    {villeError && <span className="text-[10px] text-red-500">Veuillez sélectionner une ville</span>}
+                    {villeError && <span className="text-[10px] text-red-500">Choisissez votre ville dans la liste</span>}
                     {codeInsee && (
                       <span
                         className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full mt-1 ${ZONE_BADGE[zone]}`}
@@ -313,7 +345,7 @@ export const SimulateurSection = () => {
                           <Info className="w-3.5 h-3.5 text-gray-400 cursor-help" />
                         </TooltipTrigger>
                         <TooltipContent side="top" className="max-w-[220px] text-xs">
-                          Surface habitable + (surface extérieure / 2) plafonnée à 8 m².
+                          Surface habitable + moitié des surfaces annexes (balcon, terrasse…), dans la limite de 8 m² ajoutés.
                         </TooltipContent>
                       </Tooltip>
                     </div>
@@ -324,7 +356,7 @@ export const SimulateurSection = () => {
                         value={surface}
                         onChange={(e) => setSurface(e.target.value)}
                         placeholder="45"
-                        className="h-9 pr-8 text-sm border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                        className="h-9 pr-8 text-base md:text-sm border-gray-200 focus:border-blue-500 focus:ring-blue-500"
                       />
                       <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs">m²</span>
                     </div>
@@ -338,7 +370,7 @@ export const SimulateurSection = () => {
                           <Info className="w-3.5 h-3.5 text-gray-400 cursor-help" />
                         </TooltipTrigger>
                         <TooltipContent side="top" className="max-w-[220px] text-xs">
-                          Taux marginal d'imposition. L'impôt total inclut 17,2% de prélèvements sociaux sur les revenus
+                          Taux marginal d'imposition. L'impôt total inclut 17,2 % de prélèvements sociaux sur les revenus
                           fonciers.
                         </TooltipContent>
                       </Tooltip>
@@ -382,7 +414,7 @@ export const SimulateurSection = () => {
                         <span className="font-semibold">{LABELS_LOYER[n]}</span>
                         <br />
                         <span className={`text-[10px] ${niveauLoyer === n ? "text-blue-100" : "text-gray-400"}`}>
-                          Amortissement : {(TAUX_AMORTISSEMENT[n] * 100).toFixed(1)}%/an
+                          Amortissement : {pct(TAUX_AMORTISSEMENT[n])} %/an
                         </span>
                         <span className={`block text-[10px] ${niveauLoyer === n ? "text-blue-100" : "text-gray-400"}`}>
                           {PLAFONDS_AMORTISSEMENT[n].toLocaleString("fr-FR")} €/an max
@@ -393,7 +425,12 @@ export const SimulateurSection = () => {
                 </div>
 
                 {/* Bouton Simuler */}
-                {!showResults && (
+                {!montantsValides && (
+                  <p role="alert" className="text-xs text-red-600">
+                    Indiquez un prix et une surface supérieurs à zéro.
+                  </p>
+                )}
+                {!afficherResultats && (
                   <button
                     onClick={handleSimuler}
                     className="w-full h-10 rounded-lg font-semibold text-white text-sm shadow-md transition-all hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
@@ -405,7 +442,7 @@ export const SimulateurSection = () => {
                 )}
 
                 {/* ── RÉSULTATS ── */}
-                {showResults && (
+                {afficherResultats && (
                   <>
                     <div className="border-t border-gray-100 pt-3 space-y-2">
                       {/* Ligne 1 — Loyer annuel + Amortissement */}
@@ -417,13 +454,13 @@ export const SimulateurSection = () => {
                               {fmt(r.loyerAnnuel)} €<span className="font-normal text-blue-500">/an</span>
                             </p>
                           </div>
-                          <p className="text-blue-500">Loyer plafonné selon la zone {codeInsee ? zone : "N/A"}</p>
+                          <p className="text-blue-500">Loyer maximum autorisé en zone {zone}</p>
                         </div>
                         <div className="bg-blue-50 rounded-lg px-3 py-2 border border-blue-100">
                           <div className="flex items-center justify-between sm:gap-x-1">
                             <p className="text-blue-500 ">
                               <span className="font-bold text-blue-800">Amortissement</span> (
-                              {(TAUX_AMORTISSEMENT[niveauLoyer] * 100).toFixed(1)}%/an)
+                              {pct(TAUX_AMORTISSEMENT[niveauLoyer])} %/an)
                             </p>
                             <p className="font-bold text-blue-800 text-sm">
                               {fmt(r.amortissementAnnuel)} €<span className="font-normal text-blue-500">/an</span>
@@ -532,8 +569,8 @@ export const SimulateurSection = () => {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <span className="underline decoration-dotted cursor-help">
-                                  Estimation réalisée à partir des données que vous avez saisies et des textes du PLF
-                                  2026 en vigueur.
+                                  Estimation réalisée à partir des données que vous avez saisies et des textes de la
+                                  loi de finances 2026 en vigueur, pour un logement neuf.
                                 </span>
                               </TooltipTrigger>
                               <TooltipContent side="top" className="max-w-[240px] text-xs">
@@ -545,33 +582,22 @@ export const SimulateurSection = () => {
                     </div>
 
                       {/* Ligne 4 — Économie totale amortissement complet */}
-                      {(() => {
-                        const dureeMap: Record<NiveauLoyer, number> = {
-                          intermediaire: 28.5,
-                          social: 22.2,
-                          tres_social: 18.2,
-                        };
-                        const duree = dureeMap[niveauLoyer];
-                        const economieTotale = Math.round((parseFloat(prixAchat) || 0) * 0.8 * (tmi / 100 + TAUX_PS));
-                        return (
-                          <div className="rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-center">
-                            <p className="text-xs font-medium text-green-700 flex items-center justify-center gap-1">
-                              <span>
-                                Soit <span className="font-bold text-green-800">{fmt(economieTotale)} €</span> d'économie d'impôts sur{" "}
-                                <span className="font-bold text-green-800">{duree.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} années</span> en amortissant la totalité du droit Jeanbrun
-                              </span>
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Info className="w-3.5 h-3.5 text-green-500 cursor-help flex-shrink-0" />
-                                </TooltipTrigger>
-                                <TooltipContent side="top" className="max-w-[280px] text-xs">
-                                  Liberté d'amortir sur plus de 9 ans, voire jusqu'à l'amortissement total (80 % du prix d'acquisition TTC).
-                                </TooltipContent>
-                              </Tooltip>
-                            </p>
-                          </div>
-                        );
-                      })()}
+                      <div className="rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-center">
+                        <p className="text-xs font-medium text-green-700 flex items-center justify-center gap-1">
+                          <span>
+                            Soit <span className="font-bold text-green-800">{fmt(economieTotale(parseFloat(prixAchat) || 0, niveauLoyer, tmi))} €</span> d'économie d'impôts sur{" "}
+                            <span className="font-bold text-green-800">{DUREE_TOTALE[niveauLoyer].toLocaleString("fr-FR")} années</span> en amortissant la totalité du droit Jeanbrun
+                          </span>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info className="w-3.5 h-3.5 text-green-500 cursor-help flex-shrink-0" />
+                            </TooltipTrigger>
+                            <TooltipContent side="top" className="max-w-[280px] text-xs">
+                              Liberté d'amortir sur plus de 9 ans, voire jusqu'à l'amortissement total (80 % du prix d'acquisition TTC).
+                            </TooltipContent>
+                          </Tooltip>
+                        </p>
+                      </div>
                     </div>
 
                     <p className="text-lg text-gray-600 leading-relaxed text-center font-bold">
@@ -603,7 +629,7 @@ export const SimulateurSection = () => {
       </div>
 
       {/* ── BLOC BAS DE PAGE ── */}
-      {showResults && (
+      {afficherResultats && (
         <div className="bg-white/95 backdrop-blur-sm border-t border-gray-100">
           <div className="container mx-auto px-4 sm:px-6 py-10 md:py-12">
             <div className="max-w-4xl mx-auto text-center">

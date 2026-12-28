@@ -131,7 +131,7 @@ const CGU = () => {
             <h2 className="text-lg font-bold text-primary-dark mb-3">8. Données personnelles</h2>
             <p>
               Les données collectées via les formulaires sont traitées conformément à la{" "}
-              <Link to="/politique-de-confidentialite" className="text-primary underline underline-offset-2">
+              <Link to="/politique-de-confidentialite/" className="text-primary underline underline-offset-2">
                 Politique de confidentialité et cookies
               </Link>{" "}
               accessible sur le site.

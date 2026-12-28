@@ -64,7 +64,7 @@ export const ParcoursSection = () => {
             <Mail className="w-4 h-4" />
             Être accompagné pour investir
           </button>
-          <p className="text-xs text-muted-foreground">Sans engagement • Réponse sous 24h</p>
+          <p className="text-xs text-muted-foreground">Sans engagement • Réponse sous 24 à 48 h</p>
         </div>
       </div>
 

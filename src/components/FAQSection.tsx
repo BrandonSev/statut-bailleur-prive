@@ -1,6 +1,10 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const faqs = [
+export const faqs = [
+  {
+    q: "Qu'est-ce qui changerait pour le dispositif Jeanbrun en 2027 ?",
+    a: "La loi de finances pour 2027, adoptée le 18 décembre 2026, prévoit une TVA à 10 % au lieu de 20 % sur les logements neufs éligibles, un plafond d'amortissement relevé de 2 000 € par an et des plafonds de loyers intermédiaires augmentés de 10 %.\n\nElle n'est pas encore promulguée au 28 décembre 2026 : ces mesures restent à confirmer. Le simulateur applique les règles actuelles.",
+  },
   {
     q: "Le statut du bailleur privé (dispositif Jeanbrun) est-il officiellement en vigueur en 2026 ?",
     a: "Oui.\nLe statut du bailleur privé a été instauré par la loi de finances 2026 (article 47), publiée au Journal Officiel le 20 février 2026.\n\nIl s'applique aux acquisitions réalisées (signature de l'acte authentique de vente chez le notaire) entre le 21 février 2026 et le 31 décembre 2028.\n\nDes précisions complémentaires pourront être apportées via la doctrine administrative (BOFiP).",
@@ -11,7 +15,7 @@ const faqs = [
   },
   {
     q: "Quels logements sont éligibles ?",
-    a: "Logements neufs ou en VEFA\n\nLogements issus de réhabilitation lourde\n\nSitués dans un immeuble collectif\n\nLoués nus à usage de résidence principale",
+    a: "Logements neufs ou en VEFA\n\nLogements anciens rénovés, avec des travaux d'au moins 30 % du prix d'achat et une réhabilitation lourde\n\nSitués dans un immeuble collectif\n\nLoués nus à usage de résidence principale",
   },
   {
     q: "Le statut du bailleur privé est-il réservé aux zones tendues ?",
@@ -19,7 +23,7 @@ const faqs = [
   },
   {
     q: "L'avantage fiscal est-il plafonné ?",
-    a: "Oui.\n\nLe montant de l'amortissement déductible est plafonné :\n\n8 000 € par an\n\nMajoré à 10 000 € ou 12 000 € selon la part de logements loués en social ou très social\n\nLe cumul total des amortissements ne peut excéder la valeur du bien hors foncier (forfaitairement estimé à 80 % du prix d'acquisition).",
+    a: "Oui.\n\nLe montant de l'amortissement déductible est plafonné :\n\n8 000 € par an\n\nMajoré à 10 000 € ou 12 000 € si au moins la moitié des loyers de vos logements Jeanbrun provient du social ou du très social\n\nCe plafond vaut pour tout le foyer fiscal, quel que soit le nombre de logements\n\nLe cumul total des amortissements ne peut excéder la valeur du bien hors foncier (forfaitairement estimé à 80 % du prix d'acquisition).",
   },
   {
     q: "Quelle est la durée d'engagement du statut du bailleur privé Jeanbrun ?",
@@ -27,7 +31,7 @@ const faqs = [
   },
   {
     q: "Que se passe-t-il en cas de revente après 9 ans ?",
-    a: "Si l'engagement minimal de 9 ans est respecté, les amortissements pratiqués ne sont pas remis en cause.\n\nEn revanche, en cas de rupture anticipée, les amortissements peuvent être réintégrés fiscalement.",
+    a: "Si l'engagement minimal de 9 ans est respecté, l'économie d'impôt déjà obtenue est conservée.\n\nEn revanche, les amortissements déduits sont retirés du prix d'achat pour calculer la plus-value, ce qui augmente la plus-value imposable. La loi de finances pour 2027, pas encore promulguée, prévoit de supprimer cette règle dans le neuf.\n\nEn cas de rupture de l'engagement avant 9 ans, l'avantage fiscal peut être repris.",
   },
   {
     q: "L'amortissement peut-il créer un déficit foncier ?",
@@ -39,7 +43,7 @@ const faqs = [
   },
   {
     q: "Peut-on louer à un membre de sa famille ?",
-    a: "Non.\nLe logement ne peut pas être loué à un membre du foyer fiscal, ni à un ascendant ou descendant jusqu'au deuxième degré.",
+    a: "Non.\nLe logement ne peut pas être loué à un membre du foyer fiscal, ni à un parent ou allié jusqu'au deuxième degré (parents, enfants, grands-parents, petits-enfants, frères et sœurs, belle-famille).\n\nLa loi de finances pour 2027, pas encore promulguée, prévoit de l'autoriser si le locataire ne fait pas partie de votre foyer fiscal.",
   },
   {
     q: "Quelle est la différence entre le dispositif Jeanbrun et le Pinel, et pourquoi est-il présenté comme une alternative ?",
@@ -47,19 +51,24 @@ const faqs = [
   },
 ];
 
-export const FAQSection = () => {
+interface FAQSectionProps {
+  titre?: string;
+  items?: { q: string; a: string }[];
+}
+
+export const FAQSection = ({ titre, items = faqs }: FAQSectionProps) => {
   return (
     <section id="faq" className="w-full bg-background py-16 md:py-20">
       <div className="max-w-[900px] mx-auto px-6">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-primary-dark">
-          Les questions clés avant d’investir
+          {titre ?? "Les questions clés avant d’investir"}
         </h2>
         <p className="text-center text-muted-foreground text-sm md:text-base mb-10">
-          Les réponses essentielles avant d'investir.
+          {titre ? "Zone, location, revente et fiscalité." : "Conditions, plafonds, revente et réforme prévue en 2027."}
         </p>
 
         <Accordion type="single" collapsible className="space-y-3">
-          {faqs.map((faq, i) => (
+          {items.map((faq, i) => (
             <AccordionItem
               key={i}
               value={`faq-${i}`}
@@ -68,7 +77,7 @@ export const FAQSection = () => {
               <AccordionTrigger className="text-sm font-semibold text-left py-4 hover:no-underline text-primary-dark">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4">
+              <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-4 whitespace-pre-line">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

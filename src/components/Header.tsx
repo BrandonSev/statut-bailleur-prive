@@ -1,20 +1,28 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useAncre } from "@/lib/ancre";
+import { PAGES_LOCALES } from "@/data/pagesLocales";
 
 const NAV_ITEMS = [
   { label: "Simulateur fiscal", id: "simulateur" },
-  { label: "Plafonds de loyers & amortissement", id: "plafonds" },
+  { label: "Réforme 2027", id: "reforme-2027" },
+  { label: "Plafonds de loyers", id: "plafonds" },
   { label: "Jeanbrun vs Pinel", id: "comparatif" },
-  { label: "Etude personnalisée", id: "contact" },
+  { label: "Étude personnalisée", id: "contact" },
   { label: "FAQ", id: "faq" },
 ];
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const ancre = useAncre();
+
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+    else window.location.href = ancre(id);
     setIsMenuOpen(false);
   };
 
@@ -26,7 +34,7 @@ export const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-14">
           {/* Logo / Brand */}
-          <span className="flex items-center gap-3 font-semibold text-foreground text-sm whitespace-nowrap">
+          <a href="/" className="flex items-center gap-3 font-semibold text-foreground text-sm whitespace-nowrap">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="50" height="50">
               <defs>
                 <style>{`.cls-1 { fill: #000; }`}</style>
@@ -54,10 +62,10 @@ export const Header = () => {
               </g>
             </svg>
             Statut du bailleur privé
-          </span>
+          </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
@@ -67,20 +75,33 @@ export const Header = () => {
                 {item.label}
               </button>
             ))}
+            <DropdownMenu modal={false}>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors font-medium">
+                Investir par ville
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {PAGES_LOCALES.map((p) => (
+                  <DropdownMenuItem key={p.slug} asChild className="cursor-pointer">
+                    <a href={`/${p.slug}/`}>Investir à {p.ville}</a>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button size="sm" onClick={() => scrollToSection("simulateur")}>
               Simuler ma situation
             </Button>
           </nav>
 
           {/* Mobile menu button */}
-          <button className="lg:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="xl:hidden p-2" aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden py-3 border-t border-border">
+          <div className="xl:hidden py-3 border-t border-border">
             <nav className="flex flex-col gap-3">
               {NAV_ITEMS.map((item) => (
                 <button
@@ -90,6 +111,15 @@ export const Header = () => {
                 >
                   {item.label}
                 </button>
+              ))}
+              {PAGES_LOCALES.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/${p.slug}/`}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors font-medium"
+                >
+                  Investir à {p.ville}
+                </a>
               ))}
               <Button onClick={() => scrollToSection("simulateur")} className="w-full mt-1" size="sm">
                 Simuler ma situation

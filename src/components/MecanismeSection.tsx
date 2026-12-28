@@ -9,7 +9,7 @@ const secondaryCards = [
   {
     icon: CalendarCheck,
     title: "Engagement encadré et flexible",
-    text: "Le dispositif prévoit un engagement locatif nu de 9 ans minimum, tout en permettant une détention prolongée et la poursuite de l’amortissement au-delà de cette période. En cas de revente après la période minimale, les amortissements pratiqués ne sont pas remis en cause.",
+    text: "Le dispositif prévoit un engagement locatif nu de 9 ans minimum, tout en permettant une détention prolongée et la poursuite de l’amortissement au-delà de cette période. Après la période minimale, l’économie d’impôt déjà obtenue est conservée. À la revente, les amortissements déduits augmentent toutefois la plus-value imposable.",
   },
   {
     icon: ShieldCheck,

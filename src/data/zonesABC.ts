@@ -1,6 +1,6 @@
 /**
  * Zonage ABC des communes françaises
- * Source : data.gouv.fr — arrêté du 5 septembre 2025
+ * Source : data.gouv.fr — arrêté du 5 septembre 2025, plus l'arrêté du 23 juin 2026 (Alfortville en A bis)
  * Générée automatiquement — ne pas modifier manuellement
  *
  * Seules les communes A bis, A, B1 et B2 sont stockées.
@@ -6206,7 +6206,7 @@ const ZONES: Record<string, ZoneABC> = {
   "93078": "A",
   "93079": "A",
   "94001": "A",
-  "94002": "A",
+  "94002": "A bis",
   "94003": "A bis",
   "94004": "A",
   "94011": "A",

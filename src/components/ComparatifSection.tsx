@@ -2,13 +2,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 
 const comparatif = [
-  { critere: "Statut", bailleur: "Actif – PLF 2026", pinel: "Inactif depuis fin 2024" },
+  { critere: "Statut", bailleur: "Actif – loi de finances 2026", pinel: "Inactif depuis fin 2024" },
   {
     critere: "Nature de l'avantage fiscal",
     bailleur: "Charge déductible du revenu (amortissement)",
     pinel: "Réduction d'impôt directe",
   },
-  { critere: "Durée d'engagement", bailleur: "9 ans (fixe)", pinel: "6, 9 ou 12 ans (modulable)" },
+  { critere: "Durée d'engagement", bailleur: "9 ans minimum", pinel: "6, 9 ou 12 ans (modulable)" },
   { critere: "Plafonds de loyers", bailleur: "Oui, par zone et niveau de loyer", pinel: "Oui, par zone" },
   { critere: "Plafonds de ressources", bailleur: "Oui, selon le niveau de loyer choisi", pinel: "Oui" },
   { critere: "Zonage", bailleur: "Tout le territoire", pinel: "Zones tendues uniquement" },

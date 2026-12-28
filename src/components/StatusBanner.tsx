@@ -17,12 +17,11 @@ export const StatusBanner = () => {
     <>
       <div
         ref={bannerRef}
-        className="inline-flex items-center gap-2 bg-green-100 px-4 py-2 text-sm font-medium text-[#2c968d] fixed top-0 left-0 right-0 z-[60]"
+        className="inline-flex items-center gap-2 bg-green-100 px-4 py-2 text-sm font-medium text-[#2c968d] fixed top-0 left-0 right-0 z-50"
       >
         <div className="container mx-auto">
           <p className="text-center text-xs font-medium text-muted-foreground">
-            Statut du bailleur privé – Plan de relance logement 2026 • Publication officielle au JO de l'article 47, le
-            20/02/2026 • Dernière mise à jour : 26 Février 2026
+            Loi de finances 2026, article 47 (JO du 20/02/2026) • Dernière mise à jour : 28 décembre 2026
           </p>
         </div>
       </div>

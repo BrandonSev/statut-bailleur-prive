@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { ContactModal } from "./ContactModal";
+import { useAncre } from "@/lib/ancre";
 
 export const Footer = () => {
   const [modalOpen, setModalOpen] = useState(false);
 
+  const ancre = useAncre();
+
   const navLinks = [
     { label: "Simulateur fiscal", href: "#simulateur" },
+    { label: "Réforme 2027", href: "#reforme-2027" },
     { label: "Plafonds de loyers & amortissement", href: "#plafonds" },
     { label: "Jeanbrun vs Pinel", href: "#comparatif" },
     { label: "FAQ", href: "#faq" },
     { label: "Étude personnalisée", href: "#contact" },
+    { label: "Investir à Chartres", href: "/chartres/" },
+    { label: "Investir à Metz", href: "/metz/" },
   ];
 
   return (
@@ -48,7 +54,7 @@ export const Footer = () => {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={link.href.startsWith("#") ? ancre(link.href.slice(1)) : link.href}
                   className="text-white/50 text-xs hover:text-white transition-colors"
                 >
                   {link.label}
@@ -63,14 +69,14 @@ export const Footer = () => {
             <ul className="text-white/50 text-xs space-y-1.5 mb-4 leading-relaxed">
               <li>• Dispositif instauré par la loi n°2026-103 du 19 février 2026 (article 47)</li>
               <li>• Applicable aux acquisitions réalisées entre le 21 février 2026 et le 31 décembre 2028</li>
-              <li>• Doctrine administrative (BOFiP) en attente de publication</li>
+              <li>• Modalités pratiques à vérifier dans la doctrine administrative (BOFiP)</li>
               <li>• Simulations fournies à titre indicatif et non contractuel</li>
             </ul>
             <div className="flex flex-col gap-1.5">
               {[
-                { label: "Mentions légales", href: "/mentions-legales" },
-                { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
-                { label: "CGU", href: "/cgu" },
+                { label: "Mentions légales", href: "/mentions-legales/" },
+                { label: "Politique de confidentialité", href: "/politique-de-confidentialite/" },
+                { label: "CGU", href: "/cgu/" },
               ].map((t) => (
                 <a key={t.label} href={t.href} className="text-white/40 text-xs hover:text-white/70 transition-colors">
                   {t.label}
@@ -95,7 +101,7 @@ export const Footer = () => {
               Obtenir mon étude fiscale personnalisée
             </button>
             <ul className="text-white/40 text-[11px] space-y-1">
-              <li>✓ Réponse sous 24h ouvrées</li>
+              <li>✓ Réponse sous 24 à 48 h</li>
               <li>✓ Conseiller dédié</li>
               <li>✓ Aucune obligation d’investissement</li>
             </ul>

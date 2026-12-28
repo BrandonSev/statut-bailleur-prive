@@ -42,7 +42,7 @@ const PolitiqueConfidentialite = () => {
             <h2 className="text-lg font-bold text-primary-dark mb-3">2. Données collectées</h2>
             <p>Dans le cadre des formulaires présents sur le site, peuvent être collectées les données suivantes :</p>
             <ul className="list-disc list-inside space-y-1 pl-2 mt-2">
-              <li>Nom et prénom</li>
+              <li>Civilité, nom et prénom</li>
               <li>Adresse email</li>
               <li>Numéro de téléphone</li>
               <li>Ville ou localisation du projet</li>
@@ -117,58 +117,14 @@ const PolitiqueConfidentialite = () => {
           {/* 8 */}
           <section>
             <h2 className="text-lg font-bold text-primary-dark mb-3">8. Cookies</h2>
-            <p>Le site peut utiliser des cookies :</p>
-            <ul className="list-disc list-inside space-y-1 pl-2 mt-2">
-              <li>Cookies techniques nécessaires au fonctionnement</li>
-              <li>Cookies de mesure d'audience</li>
-            </ul>
-            <p className="mt-2">L'utilisateur peut accepter, refuser ou paramétrer les cookies via le bandeau prévu à cet effet.</p>
+            <p>Le site n'utilise ni cookie de mesure d'audience, ni cookie publicitaire, ni traceur nécessitant votre accord.</p>
+            <p className="mt-1">La recherche de ville interroge le service public geo.api.gouv.fr, qui reçoit le nom saisi et, comme tout site, votre adresse IP.</p>
           </section>
 
           {/* 9 */}
           <section>
             <h2 className="text-lg font-bold text-primary-dark mb-3">9. Sécurité des données</h2>
             <p>Polyvalence Développement met en œuvre des mesures techniques et organisationnelles appropriées afin d'assurer la sécurité et la confidentialité des données personnelles.</p>
-          </section>
-
-          {/* 10 */}
-          <section>
-            <h2 className="text-lg font-bold text-primary-dark mb-3">10. Cookies et outils de mesure</h2>
-            <p>Le site utilise différents types de cookies et traceurs.</p>
-
-            <h3 className="text-base font-semibold text-foreground mt-4 mb-2">10.1 Cookies strictement nécessaires</h3>
-            <p>Ces cookies sont indispensables au fonctionnement du site (sécurité, gestion du formulaire, mémorisation des préférences).</p>
-            <p className="mt-1">Ils ne nécessitent pas de consentement préalable.</p>
-
-            <h3 className="text-base font-semibold text-foreground mt-4 mb-2">10.2 Cookies de mesure d'audience</h3>
-            <p>Le site peut utiliser :</p>
-            <ul className="list-disc list-inside pl-2 mt-1"><li>Google Analytics</li></ul>
-            <p className="mt-1">Ces outils permettent d'analyser la fréquentation du site et d'améliorer l'expérience utilisateur.</p>
-            <p className="mt-1">Ces cookies sont déposés uniquement après acceptation explicite de l'utilisateur via le bandeau de gestion des cookies.</p>
-            <p className="mt-1">Durée maximale de conservation : 13 mois.</p>
-
-            <h3 className="text-base font-semibold text-foreground mt-4 mb-2">10.3 Cookies publicitaires et de suivi</h3>
-            <p>Le site peut utiliser :</p>
-            <ul className="list-disc list-inside space-y-1 pl-2 mt-1">
-              <li>Google Ads</li>
-              <li>Meta (Facebook / Instagram) Pixel</li>
-              <li>Outils de remarketing ou de suivi des conversions</li>
-            </ul>
-            <p className="mt-2">Ces traceurs permettent :</p>
-            <ul className="list-disc list-inside space-y-1 pl-2 mt-1">
-              <li>De mesurer la performance des campagnes publicitaires</li>
-              <li>D'analyser les conversions</li>
-              <li>De proposer des publicités adaptées aux centres d'intérêt des utilisateurs</li>
-            </ul>
-            <p className="mt-2">Ces cookies ne sont activés qu'après consentement explicite.</p>
-            <p className="mt-1">Durée maximale de conservation : 13 mois.</p>
-
-            <h3 className="text-base font-semibold text-foreground mt-4 mb-2">10.4 Base légale</h3>
-            <p>Le dépôt des cookies analytiques et publicitaires repose sur le consentement de l'utilisateur (article 6.1.a du RGPD).</p>
-            <p className="mt-1">L'utilisateur peut refuser ou retirer son consentement à tout moment via le module de gestion des cookies, sans que cela n'affecte l'accès au site.</p>
-
-            <h3 className="text-base font-semibold text-foreground mt-4 mb-2">10.5 Transferts hors Union européenne</h3>
-            <p>Les plateformes publicitaires peuvent transférer certaines données vers des pays situés en dehors de l'Union européenne, conformément à leurs propres conditions d'utilisation et mécanismes de protection des données.</p>
           </section>
 
         </div>

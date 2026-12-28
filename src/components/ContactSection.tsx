@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle, Shield, Clock, Lock } from "lucide-react";
 import { CityAutocomplete } from "./CityAutocomplete";
+import { envoyerDemande } from "@/lib/envoyerDemande";
 
-export const ContactSection = () => {
+interface ContactSectionProps {
+  titre?: string;
+  texte?: string;
+}
+
+export const ContactSection = ({
+  titre = "Recevez votre étude personnalisée",
+  texte = "Analyse gratuite et sans engagement de votre situation patrimoniale.",
+}: ContactSectionProps) => {
+  const id = useId();
   const [submitted, setSubmitted] = useState(false);
   const [consent, setConsent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -28,24 +38,10 @@ export const ContactSection = () => {
     setApiError(null);
 
     try {
-      const response = await fetch("https://www.polyvalence-immobilier.fr/api/jeanbrun/documentation", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer 9mryHcd5j8vLBfMo4H3Ab9kPLX6l85Eu2dkXviesymGY9wMLURpOWvv3PLTMlG3T",
-        },
-        body: JSON.stringify(form),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error ?? `Erreur ${response.status}`);
-      }
-
+      await envoyerDemande(form);
       setSubmitted(true);
     } catch (err) {
-      setApiError(err instanceof Error ? err.message : "Une erreur est survenue.");
+      setApiError((err as Error).message);
     } finally {
       setIsLoading(false);
     }
@@ -66,7 +62,7 @@ export const ContactSection = () => {
             <CheckCircle className="w-14 h-14 text-primary" />
             <h3 className="text-xl font-bold text-primary-dark">Demande envoyée !</h3>
             <p className="text-sm text-muted-foreground">
-              Un conseiller vous recontactera sous 24h pour une étude personnalisée.
+              Un conseiller vous recontactera sous 24 à 48 h pour une étude personnalisée.
             </p>
             <button
               onClick={handleReset}
@@ -79,10 +75,10 @@ export const ContactSection = () => {
           <>
             <div className="text-center mb-8">
               <h2 className="text-2xl md:text-3xl font-bold mb-2 text-primary-dark">
-                Recevez votre étude personnalisée
+                {titre}
               </h2>
               <p className="text-sm md:text-base text-muted-foreground">
-                Analyse gratuite et sans engagement de votre situation patrimoniale.
+                {texte}
               </p>
             </div>
 
@@ -94,6 +90,7 @@ export const ContactSection = () => {
                     <button
                       key={c}
                       type="button"
+                      aria-pressed={form.civilite === c}
                       onClick={() => setForm({ ...form, civilite: c })}
                       className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
                         form.civilite === c
@@ -109,9 +106,11 @@ export const ContactSection = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label className="text-foreground">Nom</Label>
+                  <Label htmlFor={`${id}-nom`} className="text-foreground">Nom</Label>
                   <Input
                     required
+                    id={`${id}-nom`}
+                    autoComplete="family-name"
                     value={form.nom}
                     onChange={(e) => setForm({ ...form, nom: e.target.value })}
                     className="border-border focus-visible:ring-ring"
@@ -119,9 +118,11 @@ export const ContactSection = () => {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-foreground">Prénom</Label>
+                  <Label htmlFor={`${id}-prenom`} className="text-foreground">Prénom</Label>
                   <Input
                     required
+                    id={`${id}-prenom`}
+                    autoComplete="given-name"
                     value={form.prenom}
                     onChange={(e) => setForm({ ...form, prenom: e.target.value })}
                     className="border-border focus-visible:ring-ring"
@@ -131,11 +132,13 @@ export const ContactSection = () => {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-foreground">Email</Label>
+                <Label htmlFor={`${id}-email`} className="text-foreground">Email</Label>
                 <Input
                   required
                   type="email"
-                  value={form.email}
+                  id={`${id}-email`}
+                    autoComplete="email"
+                    value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="border-border focus-visible:ring-ring"
                   placeholder="votre@email.com"
@@ -143,11 +146,13 @@ export const ContactSection = () => {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-foreground">Téléphone</Label>
+                <Label htmlFor={`${id}-telephone`} className="text-foreground">Téléphone</Label>
                 <Input
                   required
                   type="tel"
-                  value={form.telephone}
+                  id={`${id}-telephone`}
+                    autoComplete="tel"
+                    value={form.telephone}
                   onChange={(e) => setForm({ ...form, telephone: e.target.value })}
                   className="border-border focus-visible:ring-ring"
                   placeholder="06 12 34 56 78"
@@ -155,29 +160,30 @@ export const ContactSection = () => {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-foreground">Votre ville</Label>
+                <Label htmlFor={`${id}-ville`} className="text-foreground">Votre ville</Label>
                 <CityAutocomplete
+                  id={`${id}-ville`}
                   value={form.ville}
-                  onChange={(city, cp) => setForm({ ...form, ville: city, code_postal: cp })}
+                  onChange={(city, cp) => setForm({ ...form, ville: city, code_postal: cp ?? "" })}
                   placeholder="Rechercher une ville…"
-                  className="h-9 text-sm"
+                  className="h-9 text-base md:text-sm"
                 />
               </div>
 
               <div className="flex items-start gap-2 pt-1">
                 <Checkbox
-                  id="consent"
+                  id={`${id}-consent`}
                   checked={consent}
                   onCheckedChange={(v) => setConsent(v === true)}
                   className="mt-0.5 border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                 />
-                <label htmlFor="consent" className="text-xs text-muted-foreground leading-tight cursor-pointer">
+                <label htmlFor={`${id}-consent`} className="text-xs text-muted-foreground leading-tight cursor-pointer">
                   J'accepte que mes données soient utilisées afin d'être recontacté(e) dans le cadre de ma demande.{" "}
-                  <a href="/politique-de-confidentialite" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Politique de confidentialité</a>
+                  <a href="/politique-de-confidentialite/" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Politique de confidentialité</a>
                 </label>
               </div>
 
-              {apiError && <p className="text-xs text-destructive text-center">{apiError}</p>}
+              {apiError && <p role="alert" className="text-xs text-destructive text-center">{apiError}</p>}
 
               <button
                 type="submit"
@@ -195,7 +201,7 @@ export const ContactSection = () => {
                   <Shield className="w-3.5 h-3.5" /> Aucune revente de données
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" /> Réponse sous 24h ouvrées
+                  <Clock className="w-3.5 h-3.5" /> Réponse sous 24 à 48 h
                 </span>
               </div>
             </form>
