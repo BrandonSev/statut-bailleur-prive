@@ -54,7 +54,7 @@ const VilleLocale = ({ page }: { page: PageLocale }) => {
         <section id="plafonds" className="w-full bg-secondary py-14 md:py-16">
           <div className="max-w-[900px] mx-auto px-6">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-primary-dark">
-              Loyers maximums à {page.ville} en 2026
+              Loyers maximums à {page.ville}
             </h2>
             <p className="text-center text-muted-foreground text-sm md:text-base mb-8">
               Loyer mensuel hors charges. Le plafond intermédiaire, celui de la zone {zone}, est le même à {page.communes}. Les
@@ -85,7 +85,9 @@ const VilleLocale = ({ page }: { page: PageLocale }) => {
               </table>
             </div>
             <p className="text-xs text-muted-foreground text-center mt-4">
-              Les loyers des T2 et T3 tiennent compte du coefficient de surface. Montants arrondis à l'euro.
+              Les loyers des T2 et T3 tiennent compte du coefficient de surface. Montants arrondis à l'euro. Loyer
+              intermédiaire : barème 2026 augmenté de 10 % pour les baux signés à partir du 31 décembre 2026. Social et très
+              social : arrêté du 6 janvier 2026.
             </p>
             <div className="mt-8 p-6 rounded-2xl bg-card border border-border text-center">
               <p className="text-sm md:text-base text-foreground mb-4 max-w-[640px] mx-auto">
@@ -101,7 +103,7 @@ const VilleLocale = ({ page }: { page: PageLocale }) => {
             </div>
             <p className="text-sm text-center mt-6">
               <a href="/#reforme-2027" className="text-primary underline underline-offset-2">
-                Ce que la réforme prévue en 2027 pourrait changer
+                Ce que la loi de finances 2027 change pour le Jeanbrun
               </a>
             </p>
           </div>

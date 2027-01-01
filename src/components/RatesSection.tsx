@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/table";
 
 const tauxNeuf = [
-  { type: "Loyer standard", taux: "3,5%", plafond: "8 000 €" },
-  { type: "Loyer modéré", taux: "4,5%", plafond: "10 000 €" },
-  { type: "Loyer très modéré", taux: "5,5%", plafond: "12 000 €" },
+  { type: "Loyer standard", taux: "3,5%", plafond: "10 000 €" },
+  { type: "Loyer modéré", taux: "4,5%", plafond: "12 000 €" },
+  { type: "Loyer très modéré", taux: "5,5%", plafond: "14 000 €" },
 ];
 
 const tauxRenove = [

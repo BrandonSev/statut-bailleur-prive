@@ -13,7 +13,7 @@ import { PLAFONDS_LOYER_M2, plafondsConventionnes, type NiveauLoyer, type Plafon
 
 type TMI = 0 | 11 | 30 | 41 | 45;
 
-// ─── CONSTANTES LOI DE FINANCES 2026 (taux du neuf) ──────────────────────────────────────────
+// ─── CONSTANTES LOIS DE FINANCES 2026 ET 2027 (taux du neuf) ──────────────────────────────────────────
 
 const TAUX_AMORTISSEMENT: Record<NiveauLoyer, number> = {
   intermediaire: 0.035,
@@ -22,9 +22,9 @@ const TAUX_AMORTISSEMENT: Record<NiveauLoyer, number> = {
 };
 
 const PLAFONDS_AMORTISSEMENT: Record<NiveauLoyer, number> = {
-  intermediaire: 8_000,
-  social: 10_000,
-  tres_social: 12_000,
+  intermediaire: 10_000,
+  social: 12_000,
+  tres_social: 14_000,
 };
 
 // Années pour amortir la totalité du droit (100 / taux)
@@ -213,7 +213,7 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
               </span>
-              Loi de finances 2026 : dispositif en vigueur
+              Loi de finances 2027 : dispositif en vigueur
             </span>
             {local ? (
               <>
@@ -246,7 +246,7 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
                   <span className="text-[#D4AF37]">DISPOSITIF JEANBRUN</span>
                 </h1>
                 <p className="text-base sm:text-lg text-white/90">
-                  Statut du bailleur privé 2026 : anticipez l’effet Jeanbrun sur votre stratégie patrimoniale.
+                  Statut du bailleur privé 2027 : anticipez l’effet Jeanbrun sur votre stratégie patrimoniale.
                 </p>
                 <p className="text-sm text-white/75 leading-relaxed">
                   Le dispositif Jeanbrun permet d’amortir une partie significative de la valeur d’un bien neuf. <br />
@@ -588,7 +588,7 @@ export const SimulateurSection = ({ local }: { local?: PageLocale }) => {
                               <TooltipTrigger asChild>
                                 <span className="underline decoration-dotted cursor-help">
                                   Estimation réalisée à partir des données que vous avez saisies et des textes de la
-                                  loi de finances 2026 en vigueur, pour un logement neuf.
+                                  loi de finances 2027, pour un logement neuf.
                                 </span>
                               </TooltipTrigger>
                               <TooltipContent side="top" className="max-w-[240px] text-xs">

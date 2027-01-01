@@ -6,18 +6,18 @@ import { getZoneByInsee } from "@/data/zonesABC";
 import plafonds2026 from "../../public/plafonds-conventionnes-2026.json";
 import { envoyerDemande } from "@/lib/envoyerDemande";
 
-describe("simulateur, règles 2026", () => {
-  it("applique le plafond de loyer 2026 et le coefficient de surface", () => {
-    // B1, 45 m² : 0,7 + 19/45 = 1,12 ; 11,80 × 1,12 = 13,22 ; × 45 × 12
-    expect(calculer(200000, 45, PLAFONDS_LOYER_M2.B1, "intermediaire", 30).loyerAnnuel).toBe(7139);
+describe("simulateur, règles 2027", () => {
+  it("applique le plafond de loyer 2026 + 10 % et le coefficient de surface", () => {
+    // B1, 45 m² : 0,7 + 19/45 = 1,12 ; 12,98 × 1,12 = 14,54 ; × 45 × 12
+    expect(calculer(200000, 45, PLAFONDS_LOYER_M2.B1, "intermediaire", 30).loyerAnnuel).toBe(7852);
   });
-  it("plafonne l'amortissement annuel à 8 000 €", () => {
+  it("plafonne l'amortissement annuel à 10 000 €", () => {
     expect(calculer(200000, 45, PLAFONDS_LOYER_M2.B1, "intermediaire", 30).amortissementAnnuel).toBe(5600);
-    expect(calculer(400000, 80, PLAFONDS_LOYER_M2.B1, "intermediaire", 30).amortissementAnnuel).toBe(8000);
+    expect(calculer(400000, 80, PLAFONDS_LOYER_M2.B1, "intermediaire", 30).amortissementAnnuel).toBe(10000);
   });
   it("plafonne aussi l'économie sur la durée totale", () => {
     expect(economieTotale(200000, "intermediaire", 30)).toBe(75520);
-    expect(economieTotale(1000000, "intermediaire", 30)).toBe(107616);
+    expect(economieTotale(1000000, "intermediaire", 30)).toBe(134520);
   });
   it("applique en social le plafond de la commune, pas celui de la zone", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => plafonds2026 }));

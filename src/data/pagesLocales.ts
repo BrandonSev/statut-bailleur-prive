@@ -20,7 +20,7 @@ export interface PageLocale {
 
 const REVENTE = {
   q: "Que se passe-t-il après 9 ans ?",
-  a: "Vous pouvez garder le bien et continuer à l'amortir, dans la limite du plafond annuel et de 80 % du prix d'achat.\n\nSi vous revendez, l'économie d'impôt déjà obtenue est conservée. Les amortissements déduits augmentent en revanche la plus-value imposable. La loi de finances pour 2027, pas encore promulguée au 28 décembre 2026, prévoit de supprimer cette règle dans le neuf.",
+  a: "Vous pouvez garder le bien et continuer à l'amortir, dans la limite du plafond annuel et de 80 % du prix d'achat.\n\nSi vous revendez, l'économie d'impôt déjà obtenue est conservée. Pour un logement neuf vendu à partir du 1er janvier 2027, les amortissements déduits n'augmentent plus la plus-value imposable.",
 };
 
 /** Chiffres Insee : recensement 2023, à actualiser à chaque nouvelle édition. */
@@ -30,15 +30,15 @@ export const PAGES_LOCALES: PageLocale[] = [
     ville: "Chartres",
     insee: "28085",
     loyersConventionnes: { social: 8.29, tres_social: 6.51 },
-    titre: "Jeanbrun à Chartres (28000) – Investissement locatif 2026",
+    titre: "Jeanbrun à Chartres (28000) – Investissement locatif 2027",
     description:
-      "Investir à Chartres avec le dispositif Jeanbrun : zone B1, plafonds de loyers 2026, simulateur et étude personnalisée pour l'agglomération chartraine.",
+      "Investir à Chartres avec le dispositif Jeanbrun : zone B1, plafonds de loyers 2027, simulateur et étude personnalisée pour l'agglomération chartraine.",
     accroche: "Simulez votre gain fiscal potentiel sur un investissement locatif neuf en zone B1.",
     intro:
       "Le statut du bailleur privé, appelé dispositif Jeanbrun, s'applique aux appartements neufs situés à Chartres et dans son agglomération.",
     points: [
       "Appartements neufs en résidence collective",
-      "Zone B1 : plafonds de loyers 2026 déjà intégrés",
+      "Zone B1 : hausse des loyers 2027 déjà intégrée",
       "Analyse personnalisée sous 24 à 48 h",
     ],
     chiffres: [
@@ -93,15 +93,15 @@ export const PAGES_LOCALES: PageLocale[] = [
     ville: "Metz",
     insee: "57463",
     loyersConventionnes: { social: 8.21, tres_social: 6.45 },
-    titre: "Jeanbrun à Metz (57000) – Statut du bailleur privé 2026",
+    titre: "Jeanbrun à Metz (57000) – Statut du bailleur privé 2027",
     description:
-      "Investir à Metz avec le dispositif Jeanbrun 2026 : marché étudiant et frontalier, plafonds de loyers en zone B1, simulateur et étude personnalisée.",
+      "Investir à Metz avec le dispositif Jeanbrun 2027 : marché étudiant et frontalier, plafonds de loyers en zone B1, simulateur et étude personnalisée.",
     accroche: "Estimez l'économie d'impôt d'un appartement neuf loué dans l'agglomération messine.",
     intro:
       "Étudiants, actifs, frontaliers du Luxembourg : à Metz, près de deux ménages sur trois sont locataires. Le dispositif Jeanbrun permet d'y amortir un appartement neuf mis en location.",
     points: [
       "64 % de ménages locataires à Metz",
-      "Loyers 2026 calculés pour la zone B1",
+      "Loyers 2027 calculés pour la zone B1",
       "Étude personnalisée sous 24 à 48 h",
     ],
     chiffres: [
@@ -134,7 +134,7 @@ export const PAGES_LOCALES: PageLocale[] = [
       },
       {
         q: "Peut-on louer à un étudiant avec le dispositif Jeanbrun ?",
-        a: "Oui, si le logement est loué nu et devient sa résidence principale. Une location meublée ou une résidence secondaire n'ouvre pas droit au dispositif. Le locataire ne doit pas non plus faire partie de votre famille proche.",
+        a: "Oui, si le logement est loué nu et devient sa résidence principale. Une location meublée ou une résidence secondaire n'ouvre pas droit au dispositif. Le locataire ne doit pas non plus faire partie de votre foyer fiscal.",
       },
       {
         q: "Peut-on louer à un frontalier qui travaille au Luxembourg ?",

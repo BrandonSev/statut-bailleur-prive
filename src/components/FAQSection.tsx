@@ -2,12 +2,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 export const faqs = [
   {
-    q: "Qu'est-ce qui changerait pour le dispositif Jeanbrun en 2027 ?",
-    a: "La loi de finances pour 2027, adoptée le 18 décembre 2026, prévoit une TVA à 10 % au lieu de 20 % sur les logements neufs éligibles, un plafond d'amortissement relevé de 2 000 € par an et des plafonds de loyers intermédiaires augmentés de 10 %.\n\nElle n'est pas encore promulguée au 28 décembre 2026 : ces mesures restent à confirmer. Le simulateur applique les règles actuelles.",
+    q: "Qu'est-ce qui change pour le dispositif Jeanbrun en 2027 ?",
+    a: "La loi de finances pour 2027, publiée au Journal officiel le 31 décembre 2026, prévoit une TVA à 10 % au lieu de 20 % sur les logements neufs éligibles, un plafond d'amortissement relevé de 2 000 € par an et des plafonds de loyers intermédiaires augmentés de 10 %.\n\nLa TVA à 10 % concerne les achats réalisés entre le 1er janvier 2027 et le 31 décembre 2028. La hausse des loyers vaut pour les baux signés à partir du 31 décembre 2026. La date d'application du nouveau plafond d'amortissement reste à préciser par l'administration fiscale.",
   },
   {
-    q: "Le statut du bailleur privé (dispositif Jeanbrun) est-il officiellement en vigueur en 2026 ?",
-    a: "Oui.\nLe statut du bailleur privé a été instauré par la loi de finances 2026 (article 47), publiée au Journal Officiel le 20 février 2026.\n\nIl s'applique aux acquisitions réalisées (signature de l'acte authentique de vente chez le notaire) entre le 21 février 2026 et le 31 décembre 2028.\n\nDes précisions complémentaires pourront être apportées via la doctrine administrative (BOFiP).",
+    q: "Le statut du bailleur privé (dispositif Jeanbrun) est-il officiellement en vigueur en 2027 ?",
+    a: "Oui.\nLe statut du bailleur privé a été instauré par la loi de finances 2026 (article 47), publiée au Journal Officiel le 20 février 2026, puis amélioré par la loi de finances 2027.\n\nIl s'applique aux acquisitions réalisées (signature de l'acte authentique de vente chez le notaire) entre le 21 février 2026 et le 31 décembre 2028.\n\nDes précisions complémentaires pourront être apportées via la doctrine administrative (BOFiP).",
   },
   {
     q: "Comment fonctionne l'amortissement du statut du bailleur privé ?",
@@ -23,7 +23,7 @@ export const faqs = [
   },
   {
     q: "L'avantage fiscal est-il plafonné ?",
-    a: "Oui.\n\nLe montant de l'amortissement déductible est plafonné :\n\n8 000 € par an\n\nMajoré à 10 000 € ou 12 000 € si au moins la moitié des loyers de vos logements Jeanbrun provient du social ou du très social\n\nCe plafond vaut pour tout le foyer fiscal, quel que soit le nombre de logements\n\nLe cumul total des amortissements ne peut excéder la valeur du bien hors foncier (forfaitairement estimé à 80 % du prix d'acquisition).",
+    a: "Oui.\n\nLe montant de l'amortissement déductible est plafonné :\n\n10 000 € par an\n\nMajoré à 12 000 € ou 14 000 € si au moins la moitié des loyers de vos logements Jeanbrun provient du social ou du très social\n\nCe plafond vaut pour tout le foyer fiscal, quel que soit le nombre de logements\n\nLe cumul total des amortissements ne peut excéder la valeur du bien hors foncier (forfaitairement estimé à 80 % du prix d'acquisition).",
   },
   {
     q: "Quelle est la durée d'engagement du statut du bailleur privé Jeanbrun ?",
@@ -31,7 +31,7 @@ export const faqs = [
   },
   {
     q: "Que se passe-t-il en cas de revente après 9 ans ?",
-    a: "Si l'engagement minimal de 9 ans est respecté, l'économie d'impôt déjà obtenue est conservée.\n\nEn revanche, les amortissements déduits sont retirés du prix d'achat pour calculer la plus-value, ce qui augmente la plus-value imposable. La loi de finances pour 2027, pas encore promulguée, prévoit de supprimer cette règle dans le neuf.\n\nEn cas de rupture de l'engagement avant 9 ans, l'avantage fiscal peut être repris.",
+    a: "Si l'engagement minimal de 9 ans est respecté, l'économie d'impôt déjà obtenue est conservée.\n\nPour un logement neuf vendu à partir du 1er janvier 2027, les amortissements déduits n'augmentent plus la plus-value imposable. Le gain restant est imposable, après les abattements pour durée de détention.\n\nEn cas de rupture de l'engagement avant 9 ans, l'avantage fiscal peut être repris.",
   },
   {
     q: "L'amortissement peut-il créer un déficit foncier ?",
@@ -43,7 +43,7 @@ export const faqs = [
   },
   {
     q: "Peut-on louer à un membre de sa famille ?",
-    a: "Non.\nLe logement ne peut pas être loué à un membre du foyer fiscal, ni à un parent ou allié jusqu'au deuxième degré (parents, enfants, grands-parents, petits-enfants, frères et sœurs, belle-famille).\n\nLa loi de finances pour 2027, pas encore promulguée, prévoit de l'autoriser si le locataire ne fait pas partie de votre foyer fiscal.",
+    a: "Oui, depuis la loi de finances pour 2027, si le locataire ne fait pas partie de votre foyer fiscal et si les plafonds de loyers et de ressources sont respectés.\n\nUn enfant rattaché au foyer fiscal de ses parents reste donc exclu.",
   },
   {
     q: "Quelle est la différence entre le dispositif Jeanbrun et le Pinel, et pourquoi est-il présenté comme une alternative ?",
@@ -64,7 +64,7 @@ export const FAQSection = ({ titre, items = faqs }: FAQSectionProps) => {
           {titre ?? "Les questions clés avant d’investir"}
         </h2>
         <p className="text-center text-muted-foreground text-sm md:text-base mb-10">
-          {titre ? "Zone, location, revente et fiscalité." : "Conditions, plafonds, revente et réforme prévue en 2027."}
+          {titre ? "Zone, location, revente et fiscalité." : "Conditions, plafonds, revente et changements 2027."}
         </p>
 
         <Accordion type="single" collapsible className="space-y-3">

@@ -9,7 +9,7 @@ const secondaryCards = [
   {
     icon: CalendarCheck,
     title: "Engagement encadré et flexible",
-    text: "Le dispositif prévoit un engagement locatif nu de 9 ans minimum, tout en permettant une détention prolongée et la poursuite de l’amortissement au-delà de cette période. Après la période minimale, l’économie d’impôt déjà obtenue est conservée. À la revente, les amortissements déduits augmentent toutefois la plus-value imposable.",
+    text: "Le dispositif prévoit un engagement locatif nu de 9 ans minimum, tout en permettant une détention prolongée et la poursuite de l’amortissement au-delà de cette période. Après la période minimale, l’économie d’impôt déjà obtenue est conservée. Pour un logement neuf vendu à partir du 1er janvier 2027, les amortissements déduits n’augmentent plus la plus-value imposable.",
   },
   {
     icon: ShieldCheck,
@@ -45,7 +45,7 @@ export const MecanismeSection = () => {
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
               Le dispositif permet de réduire la base imposable de vos revenus locatifs pendant plusieurs années grâce à
-              un mécanisme d’amortissement encadré par la loi de finances 2026. Concrètement, jusqu’à 80 % de la valeur
+              un mécanisme d’amortissement encadré par les lois de finances 2026 et 2027. Concrètement, jusqu’à 80 % de la valeur
               du bien (hors foncier) peut être amortie progressivement.
             </p>
           </div>

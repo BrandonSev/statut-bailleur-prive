@@ -3,8 +3,8 @@ import type { ZoneABC } from "./zonesABC";
 export type NiveauLoyer = "intermediaire" | "social" | "tres_social";
 export type PlafondsConventionnes = Record<Exclude<NiveauLoyer, "intermediaire">, number>;
 
-/** Loyer intermédiaire mensuel 2026 par zone, en €/m² hors charges, avant coefficient de surface. À actualiser chaque année. */
-export const PLAFONDS_LOYER_M2: Record<ZoneABC, number> = { "A bis": 19.71, A: 14.64, B1: 11.8, B2: 10.26, C: 10.26 };
+/** Loyer intermédiaire mensuel par zone, en €/m² hors charges, avant coefficient de surface : barème 2026 + 10 % (loi n° 2026-1330, art. 24). À actualiser chaque année. */
+export const PLAFONDS_LOYER_M2: Record<ZoneABC, number> = { "A bis": 21.68, A: 16.1, B1: 12.98, B2: 11.29, C: 11.29 };
 
 let table: Promise<Record<string, [number, number]>> | undefined;
 

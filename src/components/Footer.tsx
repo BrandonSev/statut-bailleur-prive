@@ -28,7 +28,7 @@ export const Footer = () => {
           {/* Col 1 — À propos */}
           <div>
             <h4 className="text-white font-bold text-sm mb-3 leading-snug">
-              Statut du bailleur privé (dispositif Jeanbrun) – Amortissement fiscal immobilier 2026
+              Statut du bailleur privé (dispositif Jeanbrun) – Amortissement fiscal immobilier 2027
               <br />
               <span className="font-normal text-white/60 text-xs">
                 Mesure du plan de relance logement intégrée à la loi de finances 2026 (article 47)
@@ -67,7 +67,7 @@ export const Footer = () => {
           <div>
             <h4 className="text-white font-bold text-sm mb-3">Cadre réglementaire & informations légales</h4>
             <ul className="text-white/50 text-xs space-y-1.5 mb-4 leading-relaxed">
-              <li>• Dispositif instauré par la loi n°2026-103 du 19 février 2026 (article 47)</li>
+              <li>• Dispositif instauré par la loi n°2026-103 du 19 février 2026 (article 47), modifié par la loi n°2026-1330 du 30 décembre 2026</li>
               <li>• Applicable aux acquisitions réalisées entre le 21 février 2026 et le 31 décembre 2028</li>
               <li>• Modalités pratiques à vérifier dans la doctrine administrative (BOFiP)</li>
               <li>• Simulations fournies à titre indicatif et non contractuel</li>
@@ -119,7 +119,7 @@ export const Footer = () => {
             (article 47).
           </p>
           <p className="text-white/20 text-[10px]">
-            Amortissement fiscal immobilier 2026 · Investissement locatif neuf · Alternative au Pinel
+            Amortissement fiscal immobilier 2027 · Investissement locatif neuf · Alternative au Pinel
           </p>
         </div>
       </div>

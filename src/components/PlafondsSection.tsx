@@ -8,9 +8,9 @@ const ZONES = (Object.keys(PLAFONDS_LOYER_M2) as ZoneABC[]).map((zone) => ({ lab
 const euros = (n: number) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} €`;
 
 const AMORTISSEMENTS = [
-  { niveau: "Intermédiaire", montant: "8 000", taux: "3,5 %", texte: "Plafond annuel minimal d'amortissement." },
-  { niveau: "Social", montant: "10 000", taux: "4,5 %", texte: "Avantage fiscal renforcé." },
-  { niveau: "Très social", montant: "12 000", taux: "5,5 %", texte: "Niveau maximal d'incitation fiscale." },
+  { niveau: "Intermédiaire", montant: "10 000", taux: "3,5 %", texte: "Plafond annuel minimal d'amortissement." },
+  { niveau: "Social", montant: "12 000", taux: "4,5 %", texte: "Avantage fiscal renforcé." },
+  { niveau: "Très social", montant: "14 000", taux: "5,5 %", texte: "Niveau maximal d'incitation fiscale." },
 ];
 
 export const PlafondsSection = () => {
@@ -26,7 +26,7 @@ export const PlafondsSection = () => {
           {/* Plafonds de loyers */}
           <div className="mb-12 lg:mb-0">
             <h3 className="text-base font-semibold mb-4 text-primary-dark">
-              Loyer intermédiaire maximum en 2026, par zone (€/m²)
+              Loyer intermédiaire maximum, par zone (€/m²)
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -60,6 +60,9 @@ export const PlafondsSection = () => {
               </table>
             </div>
             <p className="mt-4 text-sm text-foreground leading-relaxed">
+              Barème 2026 augmenté de 10 %, pour les baux signés à partir du 31 décembre 2026 (loi de finances pour 2027).
+            </p>
+            <p className="mt-3 text-sm text-foreground leading-relaxed">
               Les loyers social et très social sont fixés commune par commune, comme pour Loc'Avantages (arrêté du 6 janvier
               2026). Choisissez votre commune dans le <a href="#simulateur" className="text-primary underline underline-offset-2">simulateur</a> pour les appliquer.
             </p>
@@ -67,14 +70,13 @@ export const PlafondsSection = () => {
               <p className="font-medium text-gray-800 mb-1.5">Fondement juridique des plafonds de loyers</p>
 
               <p className="mb-2">
-                Conformément aux dispositions issues de la loi de finances 2026 publiées au Journal Officiel le 20
-                février, le dispositif Jeanbrun renvoie :
+                Conformément aux lois de finances pour 2026 et 2027, le dispositif Jeanbrun renvoie :
               </p>
 
               <ul className="list-disc pl-5 mb-2 space-y-1">
                 <li>
                   pour le logement locatif intermédiaire, aux plafonds prévus à l’article 199 novovicies III du Code
-                  général des impôts, fixés à l’article 2 terdecies D de l’annexe III du CGI ;
+                  général des impôts, fixés à l’article 2 terdecies D de l’annexe III du CGI et augmentés de 10 % ;
                 </li>
                 <li>
                   pour le logement locatif social et très social, aux plafonds du dispositif Loc'Avantages, calculés selon
@@ -119,7 +121,7 @@ export const PlafondsSection = () => {
             <p className="text-xs text-muted-foreground text-center pt-2">
               Plafonds par an et par foyer fiscal, tous logements Jeanbrun confondus. Les montants majorés supposent qu'au moins la
               moitié des loyers de ces logements relève du social ou du très social. Taux du neuf. Dans l'ancien rénové&nbsp;: 3&nbsp;%,
-              3,5 % et 4 %.
+              3,5 % et 4 %. La date d'application des plafonds relevés reste à préciser par l'administration fiscale.
             </p>
           </div>
         </div>

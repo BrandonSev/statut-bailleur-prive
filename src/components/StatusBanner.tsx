@@ -21,7 +21,7 @@ export const StatusBanner = () => {
       >
         <div className="container mx-auto">
           <p className="text-center text-xs font-medium text-muted-foreground">
-            Loi de finances 2026, article 47 (JO du 20/02/2026) • Dernière mise à jour : 28 décembre 2026
+            Loi de finances 2027 (JO du 31/12/2026) • Dernière mise à jour : 31 décembre 2026
           </p>
         </div>
       </div>

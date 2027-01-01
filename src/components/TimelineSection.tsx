@@ -28,13 +28,13 @@ const steps = [
   {
     icon: <Scale className="w-5 h-5" />,
     title: "Réforme 2027",
-    text: "Le Parlement a adopté la loi de finances pour 2027 le 18 décembre 2026. Le Conseil constitutionnel, saisi le 21 décembre, doit se prononcer avant sa promulgation.",
-    done: false,
+    text: "La loi de finances pour 2027 a été promulguée le 30 décembre 2026 et publiée au Journal officiel le 31 décembre. Elle ajoute la TVA à 10 % et relève les plafonds.",
+    done: true,
   },
   {
     icon: <Clock className="w-5 h-5" />,
     title: "Doctrine administrative (BOFiP)",
-    text: "Au 28 décembre 2026, le BOFiP ne contient pas encore de commentaires sur le dispositif. Le ministère du Logement répond aux questions pratiques sur son site et a confirmé le 8 décembre le cumul avec le LLI, sous réserve des conditions de chaque régime. La TVA à 10 % du LLI est réservée aux personnes morales : un particulier passe par une société, par exemple une SCI à l’impôt sur le revenu, et non par un achat en direct.",
+    text: "Au 31 décembre 2026, le BOFiP ne contient pas encore de commentaires sur le dispositif. Le ministère du Logement répond aux questions pratiques sur son site et a confirmé le 8 décembre le cumul avec le LLI, sous réserve des conditions de chaque régime. La TVA à 10 % du LLI est réservée aux personnes morales : un particulier qui achète en direct relève de la TVA à 10 % propre au Jeanbrun, à partir du 1er janvier 2027.",
     done: false,
   },
 ];
@@ -129,7 +129,7 @@ export const TimelineSection = () => {
         <div className="border border-border rounded-lg px-5 py-4 bg-background">
           <p className="text-xs text-muted-foreground text-center leading-relaxed">
             Le dispositif Jeanbrun est entré en vigueur le 21 février 2026, suite à la publication de la loi de finances
-            2026 au Journal officiel. <br />
+            2026 au Journal officiel. Il est amélioré par la loi de finances 2027. <br />
             Il n'est pas conditionné à la publication de décrets d’application pour être applicable, mais des
             précisions pratiques sont encore attendues dans la doctrine administrative (BOFiP).
           </p>
